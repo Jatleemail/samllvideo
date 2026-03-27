@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上传视频 - 小视频管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="{{ url_for('index') }}">🎬 小视频管理系统</a></h1>
+            <nav>
+                <a href="{{ url_for('index') }}">首页</a>
+                <a href="{{ url_for('upload') }}" class="btn-primary">上传视频</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="page-header">
+            <h2>上传视频</h2>
+            <a href="{{ url_for('index') }}">&larr; 返回列表</a>
+        </div>
+
+        <div class="form-card">
+            <form method="post" enctype="multipart/form-data" id="upload-form">
+                <div class="form-group">
+                    <label for="title">视频标题 <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="请输入视频标题" required
+                           maxlength="200" value="{{ request.form.get('title', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">视频描述</label>
+                    <textarea id="description" name="description" placeholder="请输入视频描述（可选）"
+                              rows="4" maxlength="1000">{{ request.form.get('description', '') }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="file">选择视频文件 <span class="required">*</span></label>
+                    <div class="file-upload-area" id="drop-zone">
+                        <input type="file" id="file" name="file" accept="video/*" required>
+                        <div class="file-upload-label">
+                            <span class="upload-icon">📁</span>
+                            <p>点击选择视频文件或将文件拖放到此处</p>
+                            <p class="file-hint">支持格式：mp4、avi、mov、mkv、flv、wmv、webm（最大 500MB）</p>
+                        </div>
+                        <div id="file-name-display" class="file-name-display" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <div id="upload-progress" style="display:none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p id="progress-text" class="progress-text">上传中...</p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="submit-btn">上传视频</button>
+                    <a href="{{ url_for('index') }}" class="btn-secondary">取消</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>小视频管理系统 &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('file');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        const dropZone = document.getElementById('drop-zone');
+        const uploadForm = document.getElementById('upload-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        fileInput.addEventListener('change', function () {
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+                fileNameDisplay.textContent = `已选择：${file.name}（${sizeMB} MB）`;
+                fileNameDisplay.style.display = 'block';
+            } else {
+                fileNameDisplay.style.display = 'none';
+            }
+        });
+
+        dropZone.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', function () {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', function (e) {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        });
+
+        uploadForm.addEventListener('submit', function () {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '上传中，请稍候...';
+        });
+    </script>
+</body>
+</html>
