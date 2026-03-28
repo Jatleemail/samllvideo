@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>小视频统筹管理系统</title>
+    <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css"/>
+    <link href="css/vue-treeselect.min.css" rel="stylesheet">
+    <link href="css/page.css" rel="stylesheet">
+    <link href="css/index.css" rel="stylesheet">
+    <link href="css/quill.snow.css" rel="stylesheet"><!--富文本框-->
+    <link href="css/fullcalendar.css" rel="stylesheet"><!--日历组件-->
+    <link href="css/animate.css" rel="stylesheet"><!--wow动画-->
+    <link href="css/app.css" rel="stylesheet">
+    <link href="css/sh_app.css" rel="stylesheet">
+</head>
+<body>
+</body>
+<script src="js/vue.min.js"></script>
+<script src="js/vue-router.js"></script>
+<script src="js/vue-treeselect.min.js"></script>
+<script src="js/element.min.js"></script>
+<script src="js/sotable.js"></script><!--jquery拖拽排序插件-->
+<script src="js/vuedraggable.js"></script><!--vue拖放插件-->
+<script src="js/jquery-3.4.1.min.js"></script>
+<script src="js/user.js"></script>
+<script src="js/echarts.js"></script>
+<script src="js/echarts-liquidfill.min.js"></script><!--水波球-->
+<script src="js/html2canvas.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/quill.min.js"></script>
+<script src="js/vue-seamless-scroll.js"></script><!--无缝滚动组件-->
+<script src="js/vue-quill-editor.js"></script><!--富文本组件-->
+<script src="js/axios.min.js"></script>
+<script src="js/http.js?v=2"></script>
+<!--<script src="js/vuex.min.js"></script>-->
+<script src="js/ckeditor/ckeditor.js"></script><!--富文本组件-->
+<!-- <script src="https://cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script> -->
+<script data-main="js/src/main" src="js/require.js"></script>
+<script src="js/wow.js"></script><!--wow.js动效-->
+<script src="js/fullcalendar.js"></script><!--日历组件-->
+<script src="js/locales/zh-cn.js"></script>
+<script type="text/javascript">
+    Vue.component('treeselect', VueTreeselect.Treeselect)
+    Vue.use(window.VueQuillEditor)
+    window.localStorage.setItem("baseUrl", "http://localhost:8081/smallvideo");
+</script>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <link rel="stylesheet" href="../font-awesome/css/font-awesome.min.css"/>
+    <link href="../css/page.css" rel="stylesheet">
+    <link href="../css/index.css" rel="stylesheet">
+    <link href="../css/app.css" rel="stylesheet">
+</head>
+<body>
+<div id="main" class="qx_btvd_container">
+    <div class="qx_from_box">
+        <div class="qx_from_heard">
+            <el-form :model="addFrom" :rules="rules" ref="addFrom" label-width="100px" size="mini" class="qx_addFrom">
+                <el-form-item label="表单名称" prop="input01">
+                    <el-input v-model="addFrom.input01"></el-input>
+                </el-form-item>
+                <el-form-item label="备注" prop="input02">
+                    <el-input type="textarea" v-model="addFrom.input02" resize="none"
+                              :autosize="{ minRows: 1, maxRows: 1}"></el-input>
+                </el-form-item>
+            </el-form>
+            <el-alert class="qx_falert" :closable="false" title="提示" type="warning" description="" show-icon>
+                <template slot='title'>
+                    <div>表单名称全局唯一，不可重复。</div>
+                </template>
+            </el-alert>
+        </div>
+        <div class="qx_from_main">
+            <el-tooltip effect="dark" content="左侧栏" placement="bottom">
+                <el-button size="small" class="qx_shrink_btn"><i class="fa fa-angle-double-left "></i></el-button>
+                <!--left250-->
+            </el-tooltip>
+            <div class="qx_from_left">
+                <el-tabs v-model="tabField" @tab-click="handleClick" type="border-card">
+                    <el-tab-pane label="已有字段" name="1">
+                        <el-input class="qx_searchform" v-model="fromsearch" size="mini" placeholder="搜索字段"
+                                  suffix-icon="el-icon-search"></el-input>
+                        <div class="qx_setfrom_box">
+                            <div class="qx_setfrom_titleft clearfix">
+                                <el-button size="small"><i class="fa fa-server "></i> 系统字段</el-button>
+                                <div class="qx_set_form_list">
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>紧急度</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>优先级</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>影响度</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>服务目录</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>状态</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>来源</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>分类</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>资产</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>申请人</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>类型</span></div>
+                                </div>
+                            </div>
+                            <div class="qx_setfrom_titleft clearfix">
+                                <el-button size="small"><i class="fa fa-server"></i> 自定义字段</el-button>
+                                <div class="qx_set_form_list">
+                                    <div class="qx_set_formbtn"><i class="fa fa-pencil-square-o"></i><span>文本框</span>
+                                    </div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-terminal"></i><span>单行输入框</span></div>
+                                    <div class="qx_set_formbtn"><i class="">123</i><span>整数编辑框</span></div>
+                                    <div class="qx_set_formbtn"><i class="">0.0</i><span>小数编辑框</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-check-square-o"></i><span>复选框</span>
+                                    </div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>下拉框</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-calendar"></i><span>时间日期</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-alt"></i><span>多行编辑框</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </el-tab-pane>
+                    <el-tab-pane label="新建字段" name="2">
+                        <el-input class="qx_searchform" v-model="fromsearch" size="mini" placeholder="搜索字段"
+                                  suffix-icon="el-icon-search"></el-input>
+                        <div class="qx_setfrom_box">
+                            <div class="qx_setfrom_titleft clearfix">
+                                <el-button size="small"><i class="fa fa-server "></i> 分组类型</el-button>
+                                <div class="qx_set_form_list">
+                                    <div class="qx_set_formbtn"><i class="fa fa-window-minimize"></i><span>单列</span>
+                                    </div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-pause"></i><span>双列</span></div>
+                                </div>
+                            </div>
+                            <div class="qx_setfrom_titleft clearfix">
+                                <el-button size="small"><i class="fa fa-server"></i> 字段类型</el-button>
+                                <div class="qx_set_form_list">
+                                    <div class="qx_set_formbtn"><i class="fa fa-pencil-square-o"></i><span>文本框</span>
+                                    </div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-terminal"></i><span>单行输入框</span></div>
+                                    <div class="qx_set_formbtn"><i class="">123</i><span>整数编辑框</span></div>
+                                    <div class="qx_set_formbtn"><i class="">0.0</i><span>小数编辑框</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-check-square-o"></i><span>复选框</span>
+                                    </div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-ul "></i><span>下拉框</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-calendar"></i><span>时间日期</span></div>
+                                    <div class="qx_set_formbtn"><i class="fa fa-list-alt"></i><span>多行编辑框</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </el-tab-pane>
+                </el-tabs>
+                <div class="qx_from_btn">
+                    <ul class="qx_topnav clearfix">
+                        <li>
+                            <el-tooltip effect="dark" content="树形" placement="bottom">
+                                <el-button size="small"><i class="fa fa-angle-double-up "></i></el-button>
+                            </el-tooltip>
+                        </li>
+                        <li>
+                            <el-tooltip effect="dark" content="刷新" placement="bottom">
+                                <el-button size="small"><i class="fa fa-refresh"></i></el-button>
+                            </el-tooltip>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <el-form class="qx_from_right" ref="formpreview" :model="formpreview" size="mini">
+                <div class="qx_form_section">
+                    <!--双列组-->
+                    <h4 class="qx_edit_box">未命名
+                        <!--需要编辑删除的状态加上类名qx_edit_box-->
+                        <el-tooltip effect="dark" content="编辑" placement="bottom">
+                            <el-button size="small" class="t_blue" @click="dialogFormVisible01 = true"><i
+                                    class="el-icon-edit"></i></el-button>
+                        </el-tooltip>
+                        <el-tooltip effect="dark" content="删除" placement="bottom">
+                            <el-popconfirm title="删除组将同时删除组中所有字段,确定删除吗？">
+                                <el-button size="small" class="t_red" slot="reference"><i class="el-icon-delete"></i>
+                                </el-button>
+                            </el-popconfirm>
+                        </el-tooltip>
+                    </h4>
+                    <el-dialog title="编辑组" :visible.sync="dialogFormVisible01" center>
+                        <el-form ref="groupformName" :model="groupformName" label-width="100px" size="mini">
+                            <el-form-item label="组名">
+                                <el-input v-model="groupformName.name" placeholder="请输入组名"></el-input>
+                            </el-form-item>
+                        </el-form>
+                        <div slot="footer" class="dialog-footer">
+                            <el-button @click="dialogFormVisible01 = false">取 消</el-button>
+                            <el-button type="primary" @click="dialogFormVisible01 = false">确 定</el-button>
+                        </div>
+                    </el-dialog>
+                    <div class="qx_form_group clearfix">
+                        <div class="qx_form_in qx_inline">
+                            <!--接收字段的容器-->
+                            <span class="qx_txtTs" v-show="">请拖入一个字段</span>
+                            <!--拖入字段后此提示文字移除-->
+                            <div class="qx_cursor_move qx_edit_box clearfix">
+                                <!--被拖入的字段,需要显示删除编辑的时候加上qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                </div>
+                                <el-form-item label="文本框" prop="input01">
+                                    <el-input type="textarea" v-model="formpreview.input01" maxlength="256"
+                                              show-word-limit placeholder="请输入缺省值"
+                                              size="mini"></el-input>
+                                </el-form-item>
+                            </div>
+                            <div class="qx_cursor_move clearfix qx_edit_box">
+                                <!--被拖入的字段,需要编辑删除的状态加上类名qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                </div>
+                                <el-form-item label="单行输入框" prop="input02">
+                                    <el-input type="text" v-model="formpreview.input02" placeholder="缺省值"
+                                              maxlength="256"></el-input>
+                                </el-form-item>
+                            </div>
+                            <div class="qx_cursor_move clearfix qx_edit_box">
+                                <!--被拖入的字段,需要编辑删除的状态加上类名qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                    >
+                                </div>
+                                <el-form-item label="整数编辑" prop="input03">
+                                    <el-input @keyup.native="number" v-model="formpreview.input03"
+                                              maxlength="19"></el-input>
+                                </el-form-item>
+                            </div>
+                            <div class="qx_cursor_move clearfix qx_edit_box">
+                                <!--被拖入的字段,需要编辑删除的状态加上类名qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                </div>
+                                <el-form-item label="小数编辑框" prop="input04">
+                                    <el-input-number class="w100p" v-model="formpreview.input04" placeholder="缺省值"
+                                                     :precision="2" readonly :step="0.01"
+                                                     :max="99999999999999"></el-input-number>
+                                </el-form-item>
+                            </div>
+                            <div class="qx_cursor_move clearfix qx_edit_box">
+                                <!--被拖入的字段,需要编辑删除的状态加上类名qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                </div>
+                                <el-form-item label="复选框" prop="check01">
+                                    <el-checkbox-group v-model="formpreview.check01">
+                                        <el-checkbox v-for="item in optionsDC" :label="item" :key="item">{{item}}
+                                        </el-checkbox>
+                                    </el-checkbox-group>
+                                </el-form-item>
+                            </div>
+                        </div>
+                        <div class="qx_form_in qx_inline">
+                            <!--接收字段的容器-->
+                            <span class="qx_txtTs">请拖入一个字段</span>
+                            <!--拖入字段后此提示文字移除-->
+                        </div>
+                    </div>
+                </div>
+                <div class="qx_form_section">
+                    <!--单列组-->
+                    <h4 class="qx_edit_box">未命名
+                        <el-tooltip effect="dark" content="编辑" placement="bottom">
+                            <el-button size="small" class="t_blue"><i class="el-icon-edit"></i></el-button>
+                        </el-tooltip>
+                        <el-tooltip effect="dark" content="删除" placement="bottom">
+                            <el-popconfirm title="删除组将同时删除组中所有字段,确定删除吗？">
+                                <el-button size="small" class="t_red" slot="reference"><i class="el-icon-delete"></i>
+                                </el-button>
+                            </el-popconfirm>
+                        </el-tooltip>
+                    </h4>
+                    <div class="qx_form_group clearfix">
+                        <div class="qx_form_in">
+                            <!--接收字段的容器-->
+                            <span class="qx_txtTs" v-show="">请拖入一个字段</span>
+                            <!--拖入字段后此提示文字移除-->
+                            <div class="qx_cursor_move clearfix qx_edit_box">
+                                <!--被拖入的字段,需要编辑删除的状态加上类名qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                </div>
+                                <el-form-item label="下拉框" prop="region01">
+                                    <el-select v-model="formpreview.region01" placeholder="请选择字段">
+                                        <el-option v-for="item in optionsXL" :key="item.value" :label="item.label"
+                                                   :value="item.value"></el-option>
+                                    </el-select>
+                                </el-form-item>
+                            </div>
+                            <div class="qx_cursor_move clearfix qx_edit_box">
+                                <!--被拖入的字段,需要编辑删除的状态加上类名qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                </div>
+                                <el-form-item label="日期时间">
+                                    <el-col :span="5">
+                                        <el-date-picker type="date" placeholder="选择日期" v-model="formpreview.date1"
+                                                        style="width: 100%;"></el-date-picker>
+                                    </el-col>
+                                    <el-col class="line" :span="0.5">-</el-col>
+                                    <el-col :span="5">
+                                        <el-time-picker placeholder="选择时间" v-model="formpreview.date2"
+                                                        style="width: 100%;"></el-time-picker>
+                                    </el-col>
+                                </el-form-item>
+                            </div>
+                            <div class="qx_cursor_move clearfix qx_edit_box">
+                                <!--被拖入的字段,需要编辑删除的状态加上类名qx_edit_box-->
+                                <div class="qx_edit_boxin">
+                                    <el-tooltip effect="dark" content="编辑" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-edit"></i></el-button>
+                                    </el-tooltip>
+                                    <el-tooltip effect="dark" content="删除" placement="bottom">
+                                        <el-button size="small"><i class="el-icon-delete"></i></el-button>
+                                    </el-tooltip>
+                                </div>
+                                <el-form-item label="多行编辑框" prop="input09">
+                                    <el-input type="textarea" :autosize="{ minRows: 3, maxRows: 15}" maxlength="256"
+                                              show-word-limit placeholder="请输入缺省值"
+                                              v-model="formpreview.input09" size="mini"></el-input>
+                                </el-form-item>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </el-form>
+        </div>
+    </div>
+    <div class="qx_from_footer">
+        <el-button @click="" size="small">关闭</el-button>
+        <el-button type="success" @click="" size="small">保存</el-button>
+        <el-button type="primary" @click="" size="small">发布</el-button>
+        <el-button class="fr" type="info" icon="el-icon-view" @click="" size="small">预览</el-button>
+    </div>
+</div>
+
+</body>
+
+<script src="../js/vue.min.js"></script>
+<script src="../js/vue-router.js"></script>
+<script src="../js/element.min.js"></script>
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+<script>
+    new Vue({
+        el: '#main', //渲染id为main的div
+        data() {
+            return {
+                dialogFormVisible01: false,
+                addFrom: {
+                    input01: '',
+                    input02: '',
+                },
+                rules: {
+                    input01: [{
+                        required: true,
+                        message: '请输入活动名称',
+                        trigger: 'blur'
+                    }],
+                },
+                tabField: '1',
+                fromsearch: '',
+                optionsDC: ['选项1', '选项2'], //复选
+                optionsXL: [{ //下拉选择
+                    value: '1',
+                    label: '字段1'
+                }, {
+                    value: '2',
+                    label: '字段2'
+                }, {
+                    value: '3',
+                    label: '字段3'
+                }],
+                formpreview: {
+                    input01: '',
+                    input02: '',
+                    input03: '',
+                    input04: '',
+                    input09: '',
+                    check01: [],
+                    region01: '',
+                    date1: '',
+                    date2: '',
+                },
+                groupformName: {
+                    name: ''
+                }
+
+
+            }
+        },
+        methods: {
+            handleClick(tab, event) {
+                console.log(tab, event);
+            },
+            number() { //只能输入整数的编辑框
+                this.formpreview.input03 = this.formpreview.input03.replace(/[^\.\d]/g, '');
+                this.formpreview.input03 = this.formpreview.input03.replace('.', '');
+            },
+
+        },
+
+
+    })
+</script>
+</html>

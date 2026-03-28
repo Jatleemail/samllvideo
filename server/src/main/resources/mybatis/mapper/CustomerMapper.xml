@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.CustomerMapper">
+
+    <select id="findListByCondition" resultType="Customer">
+        select a.id,a.code,a.cid,a.creator,a.simplename as simpleName,h.name as simpleNameName,
+        a.wholename as wholeName,i.name as wholeNameName,
+        a.type as typeId, b.name as typeName,a.salegroup as saleGroupId,c.name as saleGroupName,
+        a.demo,f.name as subjectName,a.subject as subjectId,
+        a.ownerprop as ownerProp,a.secondname as secondName,j.name as ownerPropName
+        from customer a
+        left join dict b on a.type=b.id
+        left join department c on a.salegroup=c.id
+        left join dict f on a.subject=f.id
+        left join dict h on a.simplename=h.id
+        left join dict i on a.wholename=i.id
+        left join dict j on a.ownerprop=j.id
+        where 1=1
+        <if test="condition!=null and condition!=''">
+            and (h.name like concat('%',#{condition},'%')
+            or i.name like concat('%',#{condition},'%'))
+        </if>
+        <if test="departId!=null and departId!=''">
+            and a.salegroup=#{departId}
+        </if>
+        order by a.updatetime desc
+        limit #{pageSize} offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findCountByCondition" resultType="java.lang.Integer" parameterType="java.lang.String">
+        select count(*) from customer a
+        left join dict b on a.simplename=b.id
+        left join dict c on a.wholename=c.id
+        where 1=1
+        <if test="condition!=null and condition!=''">
+            and (b.name like concat('%',#{condition},'%')
+            or c.name like concat('%',#{condition},'%'))
+        </if>
+        <if test="departId!=null and departId!=''">
+            and a.salegroup=#{departId}
+        </if>
+
+    </select>
+
+    <insert id="addOneInstance" parameterType="Customer">
+        insert into customer (id,code, simplename, wholename, type,
+        salegroup,  demo, subject,creator,ownerprop,secondname)
+        values (#{id},#{code}, #{simpleName}, #{wholeName}, #{typeId},  #{saleGroupId},
+        #{demo}, #{subjectId},#{creator},#{ownerProp},#{secondName})
+    </insert>
+
+    <update id="updateById" parameterType="Customer">
+        update customer
+        set type=#{typeId},
+            code=#{code},
+        simplename=#{simpleName},
+        wholename=#{wholeName},
+        salegroup=#{saleGroupId},
+        subject=#{subjectId},
+        demo=#{demo},
+        ownerprop=#{ownerProp},
+        secondname=#{secondName}
+        where id = #{id}
+    </update>
+
+    <insert id="batchInsert" parameterType="java.util.ArrayList">
+        insert into customer(id,code,simplename,wholename,type,
+        demo,subject,salegroup,ownerprop,secondname)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (#{item.id},#{item.code},#{item.simpleName},#{item.wholeName},#{item.typeId},#{item.demo},#{item.subjectId},
+            #{item.saleGroupId},#{item.ownerProp},#{item.secondName})
+        </foreach>
+    </insert>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        DELETE
+        FROM CUSTOMER
+        WHERE ID = #{id}
+    </delete>
+
+    <select id="findExportData" resultType="CustomerExport">
+        select a.code,h.name as simpleName,
+        a.secondname as secondName,
+        j.name as ownerPropName,
+        i.name as wholeName,
+        f.name as subjectName,
+        b.name as typeName,
+        c.name as saleGroupName,
+        a.demo
+        from customer a
+        left join dict b on a.type=b.id
+        left join department c on a.salegroup=c.id
+        left join dict f on a.subject=f.id
+        left join dict h on a.simplename=h.id
+        left join dict i on a.wholename=i.id
+        left join dict j on a.ownerprop=j.id
+        where 1=1
+        <if test="departId!=null and departId!=''">
+            and a.salegroup=#{departId}
+        </if>
+        order by a.updatetime desc
+    </select>
+
+
+    <select id="findAll" resultType="Customer">
+        select a.id,a.code,h.name as simpleNameName,
+               a.simplename as simpleName,
+               a.secondname as secondName,
+               j.name as ownerPropName,
+               i.name as wholeNameName,
+               f.name as subjectName,
+               b.name as typeName,
+               c.name as saleGroupName,
+               a.demo
+        from customer a
+                 left join dict b on a.type=b.id
+                 left join department c on a.salegroup=c.id
+                 left join dict f on a.subject=f.id
+                 left join dict h on a.simplename=h.id
+                 left join dict i on a.wholename=i.id
+                 left join dict j on a.ownerprop=j.id
+        order by a.updatetime desc
+    </select>
+
+    <select id="findCountByChannel" resultType="java.lang.Integer" parameterType="java.lang.String">
+        SELECT COUNT(*)
+        FROM customer
+        where channelid = #{id}
+    </select>
+
+    <select id="findByCode" resultType="Customer" parameterType="java.lang.String">
+        select a.id ,a.code from customer a where a.code=#{code}
+    </select>
+
+    <select id="getById" resultType="Customer" parameterType="java.lang.String">
+        select a.id,
+               a.code,
+               a.creator,
+               h.name as simpleName,
+               i.name as wholeName,
+               a.type as typeId,
+               b.name as typeName,
+               c.name as saleGroupName,
+               a.demo,
+               f.name as subjectName,
+               a.secondname as secondName,
+               j.name as ownerPropName
+        from customer a
+                 left join dict b on a.type=b.id
+                 left join department c on a.salegroup=c.id
+                 left join dict f on a.subject=f.id
+                 left join dict h on a.simplename=h.id
+                 left join dict i on a.wholename=i.id
+                 left join dict j on a.ownerprop=j.id
+        where a.id=#{id}
+    </select>
+
+    <select id="findByCompany" parameterType="java.lang.String" resultType="Customer">
+        select a.id,a.code from customer a
+    </select>
+
+</mapper>

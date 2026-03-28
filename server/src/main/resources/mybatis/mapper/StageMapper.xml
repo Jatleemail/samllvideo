@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.StageMapper">
+
+    <select id="findListByCondition" resultType="StageModel" parameterType="StageParam">
+        select a.id,a.source,b.name as sourceName,a.classify,c.name as classifyName,
+        a.name as nameId,d.name as name,a.status,e.name as statusName,a.intime as inTime,
+        a.applyperson,f.name as applyPersonName,a.confirmperson,
+        g.name as confirmPersonName,a.price,a.demo,a.address
+        from stage a
+        left join dict b on a.source=b.id
+        left join dict c on a.classify=c.id
+        left join dict d on a.name=d.id
+        left join dict e on a.status=e.id
+        left join userinfo f on a.applyperson=f.id
+        left join userinfo g on a.confirmperson=g.id
+        where 1=1
+        <if test="form!=null and form.source!=null and form.source!='' ">
+            and a.source=#{form.source}
+        </if>
+        <if test="form!=null and form.classify!=null and form.classify!=''">
+            and a.classify=#{form.classify}
+        </if>
+        <if test="form!=null and form.name!=null and form.name!=''">
+            and a.name=#{form.name}
+        </if>
+        <if test="form!=null and form.status!=null and form.status!=''">
+            and a.status=#{form.status}
+        </if>
+        order by a.intime desc,d.name
+        limit ${pageSize} offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findAll" resultType="StageModel">
+        select a.id,a.source,b.name as sourceName,a.classify,c.name as classifyName,
+        a.name as nameId,d.name as name,a.status,e.name as statusName,a.inTime as inTime,
+        a.applyperson,f.name as applyPersonName,a.confirmperson,
+        g.name as confirmPersonName,a.price,a.demo,a.address
+        from stage a
+        left join dict b on a.source=b.id
+        left join dict c on a.classify=c.id
+        left join dict d on a.name=d.id
+        left join dict e on a.status=e.id
+        left join userinfo f on a.applyperson=f.id
+        left join userinfo g on a.confirmperson=g.id
+        where 1=1
+        order by a.intime desc,d.name
+    </select>
+
+
+    <select id="findAllByStatus" resultType="StageModel" parameterType="java.lang.Boolean">
+        select a.id,a.source,b.name as sourceName,a.classify,c.name as classifyName,
+        a.name as nameId,d.name as name,a.status,e.name as statusName,a.intime as inTime,
+        a.applyperson,f.name as applyPersonName,a.confirmperson,g.name as confirmPersonName,
+        a.price,a.demo,a.address
+        from stage a
+        left join dict b on a.source=b.id
+        left join dict c on a.classify=c.id
+        left join dict d on a.name=d.id
+        left join dict e on a.status=e.id
+        left join userinfo f on a.applyperson=f.id
+        left join userinfo g on a.confirmperson=g.id
+        where 1=1
+        <if test="all!=null and all==false">
+            and a.status='stage_status_1'
+        </if>
+        order by a.intime desc,d.name
+    </select>
+
+    <select id="findExportData" parameterType="StageParam" resultType="StageExport">
+        select b.name as sourceName,c.name as classifyName,
+        d.name as name,e.name as statusName,a.intime as inTime,
+        f.name as applyPersonName,g.name as confirmPersonName,a.price,a.demo,a.address
+        from stage a
+        left join dict b on a.source=b.id
+        left join dict c on a.classify=c.id
+        left join dict d on a.name=d.id
+        left join dict e on a.status=e.id
+        left join userinfo f on a.applyperson=f.id
+        left join userinfo g on a.confirmperson=g.id
+        where 1=1
+        <if test="form!=null and form.source!=null and form.source!='' ">
+            and a.source=#{form.source}
+        </if>
+        <if test="form!=null and form.classify!=null and form.classify!=''">
+            and a.classify=#{form.classify}
+        </if>
+        <if test="form!=null and form.name!=null and form.name!=''">
+            and a.name=#{form.name}
+        </if>
+        <if test="form!=null and form.status!=null and form.status!=''">
+            and a.status=#{form.status}
+        </if>
+        order by a.intime desc,d.name
+    </select>
+
+    <select id="findCountByCondition" resultType="java.lang.Integer" parameterType="StageParam">
+        select count(*) from stage a
+        where 1=1
+        <if test="form!=null and form.source!=null and form.source!='' ">
+            and a.source=#{form.source}
+        </if>
+        <if test="form!=null and form.classify!=null and form.classify!=''">
+            and a.classify=#{form.classify}
+        </if>
+        <if test="form!=null and form.name!=null and form.name!=''">
+            and a.name=#{form.name}
+        </if>
+        <if test="form!=null and form.status!=null and form.status!=''">
+            and a.status=#{form.status}
+        </if>
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.ArrayList">
+        insert into stage (id,source,classify,name,applyperson,confirmperson,intime,price,status,demo,address)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (#{item.id},#{item.source},#{item.classify},#{item.nameId},#{item.applyPerson},#{item.confirmPerson},#{item.inTime},
+            ${item.price},#{item.status},#{item.demo},#{item.address} )
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="StageModel">
+        update stage
+        set source=#{form.source},classify=#{form.classify},name=#{form.nameId},
+        applyperson=#{form.applyPerson},confirmperson=#{form.confirmPerson},
+        status=#{form.status},price=${form.price},intime=#{form.inTime},demo=#{form.demo},address=#{form.address}
+        where id=#{form.id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        delete from stage where id=#{id}
+    </delete>
+
+</mapper>

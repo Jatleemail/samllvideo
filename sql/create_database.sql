@@ -1,0 +1,1 @@
+create database db_video with encoding='UTF8' OWNER postgres connection limit=-1;

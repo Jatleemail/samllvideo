@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.DepartmentMapper">
+
+    <select id="findListByParentIdAndPage" resultType="Department">
+        select a.id, a.name, a.company as companyId,b.name as companyName, a.description
+        from department a
+        left join dict b on a.company=b.id
+        where 1=1
+        <if test="companyId!=null and companyId!=''">
+            and a.company=#{companyId}
+        </if>
+        order by a.level,a.name
+        limit ${pageSize}
+        offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findCountByParentId" resultType="java.lang.Integer">
+        select count(*) from department a
+        where 1=1
+        <if test="companyId!=null and companyId!=''">
+            and a.company=#{companyId}
+        </if>
+    </select>
+
+    <select id="findByParentId" resultType="Department">
+        select a.id, a.name, a.company as companyId,a.level
+        from department a
+        where 1=1
+        <if test="companyId!=null and companyId!=''">
+            and a.company=#{companyId}
+        </if>
+        order by a.name
+    </select>
+
+    <insert id="addOneInstance" parameterType="Department">
+        insert into department(id, name, company, level,description)
+        values (#{id}, #{name}, #{companyId}, ${level}, #{description})
+    </insert>
+
+    <update id="updateById" parameterType="java.lang.String">
+        update department
+        set company=#{companyId},
+        name=#{name},
+        description=#{description}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        DELETE
+        FROM DEPARTMENT
+        WHERE id = #{id}
+    </delete>
+
+    <select id="findCountByName" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*)
+        from department
+        where name = #{name}
+    </select>
+
+    <select id="findAll" resultType="Department">
+        select a.id, a.name, a.company as companyId,b.name as companyName, a.description
+        from department a
+        left join dict b on a.company=b.id
+        order by a.level,a.name
+    </select>
+
+    <select id="findById" resultType="Department" parameterType="java.lang.String">
+        select a.id, a.name, a.company as companyId,b.name as companyName, a.level,a.description
+        from department a
+        left join dict b on a.company=b.id
+        where a.id = #{id}
+    </select>
+
+    <select id="findByName" resultType="Department" parameterType="java.lang.String">
+        select id , name from department where name=#{name}
+    </select>
+
+    <delete id="batchDelete" parameterType="java.util.List">
+        delete from department where id in
+        <foreach collection="list" item="item" index="index" separator="," close=")" open="(">
+            #{item}
+        </foreach>
+    </delete>
+
+    <select id="findByCompanyAndClassify" parameterType="java.lang.String" resultType="Department">
+        select * from department
+        where id in
+        (select department from userinfo t where classify=#{classify}
+        or position(concat(#{classify},',') in t.classify) > 0
+        or position(concat(',',#{classify}) in t.classify) > 0
+        )
+        <if test="company!=null and company!='' and company!='null'">
+            and company=#{company}
+        </if>
+    </select>
+</mapper>

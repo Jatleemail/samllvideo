@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.ChannelMapper">
+
+    <select id="findChannelsByCondition" resultType="Channel">
+        SELECT a.id, a.media as mediaName, a.line as lineName
+        from channel a
+        where 1=1
+        <if test="name!=null and name!=''">
+            and a.media like concat('%',#{name},'%')
+        </if>
+        order by a.media asc
+        limit ${pageSize}
+        offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findChannelCountByCondition" resultType="java.lang.Integer" parameterType="java.lang.String">
+        select count(*) from channel a
+        where 1=1
+        <if test="name!=null and name!=''">
+            and a.media like concat('%',#{name},'%')
+        </if>
+    </select>
+
+    <insert id="addOneInstance" parameterType="Channel">
+        insert into channel(id, media, line)
+        values (#{id}, #{mediaName}, #{lineName})
+    </insert>
+
+    <update id="updateById" parameterType="Channel">
+        update channel
+        set media=#{mediaName},
+        line=#{lineName}
+        where id = #{id}
+    </update>
+
+    <insert id="batchInsert" parameterType="java.util.ArrayList">
+        insert into channel(id,media,line) values
+        <foreach collection="list" item="item" index="index" separator=",">
+            ( #{item.id}, #{item.mediaName}, #{item.lineName} )
+        </foreach>
+    </insert>
+
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE
+        FROM channel
+        where id = #{id}
+    </delete>
+
+    <select id="findAll" resultType="Channel">
+        select a.id, a.media as mediaName, a.line as lineName
+        from channel a
+        order by a.media asc
+    </select>
+
+    <select id="findAllExport" resultType="ChannelExport">
+        select a.media as mediaName, a.line as lineName
+        from channel a
+        order by a.media asc
+    </select>
+
+    <select id="findChannelCountByName" resultType="java.lang.Integer">
+        select COUNT(*)
+        from channel
+        where media = #{mediaName} and line=#{lineName}
+    </select>
+
+</mapper>

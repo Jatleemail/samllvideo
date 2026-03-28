@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.ActorMapper">
+
+    <select id="findByCondition" resultType="Actor">
+        select a.id, a.actorname as actorName,a.sex as actorSex,a.displayname as displayName,
+        a.cardnum as cardNum,a.hangye as hangyeName,a.leixing as leixingName,a.juese as jueseName,
+        a.comment as comment,a.photourl as photoUrl,a.type as actorType,b.name as actorTypeName,a.phone as phone,
+        a.email as email,a.banknum as bankNum,a.bankdepart as bankDepart,a.address as address,
+        a.price as price,a.companyname as companyName,a.createtime as createTime,c.name as ageLevelName,a.agelevel as
+        ageLevel,a.creator,
+        a.cardtype as cardType,d.name as cardTypeName
+        from actor a
+        left join dict b on a.type=b.id
+        left join dict c on a.agelevel=c.id
+        left join dict d on a.cardtype=d.id
+        where 1 = 1
+        <if test="field!=null and field!='' and value!=null and value!=''">
+            and a.${field} like concat('%',#{value},'%')
+        </if>
+        <if test="form.actorName!=null and form.actorName!=''">
+            and a.actorname like concat('%',#{form.actorName},'%')
+        </if>
+        <if test="form.cardNum!=null and form.cardNum!=''">
+            and a.cardnum like concat('%',#{form.cardNum},'%')
+        </if>
+        <if test="form.hangye!=null and form.hangye!=''">
+            and a.hangye like concat('%',#{form.hangye},'%')
+        </if>
+        <if test="form.address!=null and form.address!=''">
+            and a.address like concat('%',#{form.address},'%')
+        </if>
+        order by a.createTime desc, a.cardnum asc, a.price asc
+        limit ${pageSize}
+        offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findCountByCondition" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM ACTOR a
+        WHERE 1 = 1
+        <if test="field!=null and field!='' and value!=null and value!=''">
+            and a.${field} like concat('%',#{value},'%')
+        </if>
+        <if test="form.actorName!=null and form.actorName!=''">
+            and a.actorname like concat('%',#{form.actorName},'%')
+        </if>
+        <if test="form.cardNum!=null and form.cardNum!=''">
+            and a.cardnum like concat('%',#{form.cardNum},'%')
+        </if>
+        <if test="form.hangye!=null and form.hangye!=''">
+            and a.hangye like concat('%',#{form.hangye},'%')
+        </if>
+        <if test="form.address!=null and form.address!=''">
+            and a.address like concat('%',#{form.address},'%')
+        </if>
+    </select>
+
+    <select id="findAll" resultType="Actor">
+        select a.id, a.actorname as actorName,a.sex as actorSex,a.displayname as displayName,a.agelevel as ageLevel,
+        a.cardnum as cardNum,a.hangye as hangyeName,a.leixing as leixingName,a.juese as jueseName,a.price,
+        a.comment as comment,a.photourl as photoUrl,a.companyname as companyName,a.createtime as createTime,
+        b.name as ageLevelName,a.creator,a.cardtype as cardType,c.name as cardTypeName
+        from actor a
+        left join dict b on a.agelevel=b.id
+        left join dict c on a.cardtype=c.id
+        where 1 = 1
+        order by a.createTime desc,a.cardnum asc, a.actorname asc
+    </select>
+
+    <insert id="addOneInstance" parameterType="Actor">
+        insert into actor(id, actorname, displayname,
+        sex, type, price, comment, hangye, leixing, juese,
+        phone, address, email, cardnum, cardpic, photourl, videourl,
+        banknum, bankdepart,companyname,createtime,agelevel,creator,cardtype)
+        values (#{id},#{actorName},#{displayName},
+        #{actorSex},#{actorType},${price},#{comment},#{hangye,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+        #{leixing,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+        #{juese,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+        #{phone},#{address},#{email},#{cardNum},#{cardPic},#{photoUrl},
+        #{videoUrl},#{bankNum},#{bankDepart},#{companyName},#{createTime},#{ageLevel},#{creator},#{cardType}
+        )
+    </insert>
+
+    <update id="updateById">
+        update actor
+        set actorname=#{actorName},
+        sex=#{actorSex},
+        displayname=#{displayName},
+        type=#{actorType},
+        price=${price},
+        comment=#{comment},
+        hangye=#{hangye,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+        leixing=#{leixing,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+        juese=#{juese,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+        phone=#{phone},
+        address=#{address},
+        email=#{email},
+        cardnum=#{cardNum},
+        cardpic=#{cardPic},
+        photourl=#{photoUrl},
+        videourl=#{videoUrl},
+        banknum=#{bankNum},
+        bankdepart=#{bankDepart},
+        companyname=#{companyName},
+        agelevel=#{ageLevel},
+        createTime=#{createTime},
+        cardtype=#{cardType}
+        where id=#{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        DELETE FROM ACTOR WHERE ID=#{id}
+    </delete>
+
+    <insert id="batchInsert" parameterType="java.util.ArrayList">
+        insert into actor(id, actorname, displayname,
+        sex, type, price, comment, hangye, leixing, juese,
+        phone, address, email, cardnum,
+        banknum, bankdepart,companyname,createtime,agelevel,creator)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.id},#{item.actorName},#{item.displayName},
+            #{item.actorSex},#{item.actorType},${item.price},#{item.comment},
+            #{item.hangye,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+            #{item.leixing,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+            #{item.juese,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler},
+            #{item.phone},#{item.address},#{item.email},#{item.cardNum},
+            #{item.bankNum},#{item.bankDepart},#{item.companyName},#{item.createTime},#{item.ageLevel},#{item.creator}
+            )
+
+        </foreach>
+    </insert>
+
+    <select id="findAllByCondition" parameterType="ActorParam" resultType="Actor">
+        select a.id, a.actorname as actorName,a.sex as actorSex,a.displayname as displayName,
+        a.cardnum as cardNum,a.hangye as hangyeName,a.leixing as leixingName,a.juese as jueseName,
+        a.comment as comment,a.photourl as photoUrl,a.type as actorType,b.name as actorTypeName,a.phone as phone,
+        a.email as email,a.banknum as bankNum,a.bankdepart as bankDepart,a.address as address,
+        a.price as price,a.companyname as companyName,a.createtime as createTime,c.name as ageLevelName,a.creator
+        from actor a
+        left join dict b on a.type=b.id
+        left join dict c on a.agelevel=c.id
+        left join dict d on a.cardtype=d.id
+        where 1 = 1
+        <if test="form.actorName!=null and form.actorName!=''">
+            and a.actorname like concat('%',#{form.actorName},'%')
+        </if>
+        <if test="form.cardNum!=null and form.cardNum!=''">
+            and a.cardnum like concat('%',#{form.cardNum},'%')
+        </if>
+        <if test="form.hangye!=null and form.hangye!=''">
+            and a.hangye like concat('%',#{form.hangye},'%')
+        </if>
+        <if test="form.address!=null and form.address!=''">
+            and a.address like concat('%',#{form.address},'%')
+        </if>
+        order by a.createTime desc,a.cardnum asc, a.price asc
+    </select>
+
+    <select id="findExportData" parameterType="com.zh.smallvideo.common.SearchParam" resultType="ActorExport">
+        select a.actorname as actorName,a.sex as actorSexName,a.displayname as displayName,
+        a.cardnum as cardNum,a.hangye as hangyeName,a.leixing as leixingName,a.juese as jueseName,
+        a.comment as comment,a.type as actorType,b.name as actorTypeName,a.phone as phone,
+        a.email as email,a.banknum as bankNum,a.bankdepart as bankDepart,a.address as address,
+        a.price as price,a.companyname as companyName,a.createtime as createTime,a.creator,a.agelevel as ageLevel
+        from actor a
+        left join dict b on a.type=b.id
+        where 1 = 1
+        <if test="common!=null and common.field!=null and common.field!='' and common.value!=null and common.value!=''">
+            and a.${common.field} like concat('%',#{common.value},'%')
+        </if>
+        <if test="form.actorName!=null and form.actorName!=''">
+            and a.actorname like concat('%',#{form.actorName},'%')
+        </if>
+        <if test="form.cardNum!=null and form.cardNum!=''">
+            and a.cardnum like concat('%',#{form.cardNum},'%')
+        </if>
+        <if test="form.hangye!=null and form.hangye!=''">
+            and a.hangye like concat('%',#{form.hangye},'%')
+        </if>
+        <if test="form.address!=null and form.address!=''">
+            and a.address like concat('%',#{form.address},'%')
+        </if>
+        order by a.createTime desc, a.cardnum asc, a.price asc
+    </select>
+</mapper>

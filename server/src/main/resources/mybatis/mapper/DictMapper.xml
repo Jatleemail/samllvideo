@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.DictMapper">
+
+    <select id="findDictListByPage" resultType="Dict" flushCache="true" useCache="false">
+        select a.id, a.name, a.description, a.level, b.name as type, a.parentid as parentId
+        from dict a
+                 left join dict b on a.parentid = b.id
+        where a.isshow = 1
+          and a.level > 1
+        order by a.parentid, a.name
+            limit ${pageSize}
+        offset (${pageIndex-1}*${pageSize})
+    </select>
+
+    <select id="findTotalCount" resultType="java.lang.Integer">
+        select count(*)
+        from dict
+        where isshow = 1
+          and level > 1
+    </select>
+
+    <select id="findCustomerDicts" resultType="Dict">
+        select id, name, description, level
+        from dict
+        where isshow = 1
+          and isparent = true
+        order by name
+    </select>
+
+    <select id="findDictByType" resultType="Dict">
+        select id, name, description, level
+        from dict
+        where type = #{type}
+          and level = 2
+        order by name
+    </select>
+
+    <select id="findDictByParent" resultType="Dict">
+        select id, name, description, level
+        from dict
+        where parentid = #{parentId}
+        order by name
+    </select>
+
+
+    <insert id="addOneInstance" parameterType="Dict">
+        insert into dict(id, name, type, level, description, parentid, isparent)
+        values (#{id}, #{name}, #{type}, ${level}, #{description}, #{parentId}, ${isParent})
+    </insert>
+
+    <update id="updateById" parameterType="Dict">
+        update dict
+        set description=#{description},
+            name=#{name}
+        where id = #{id}
+    </update>
+
+    <select id="findDictCountByName" resultType="java.lang.Integer">
+        select count(*)
+        from dict
+        where name = #{name}
+          and parentId = #{parentId}
+    </select>
+
+    <select id="findDictById" resultType="Dict">
+        select id, name, description, type, parentid as parentId, level
+        from dict
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        delete
+        from dict
+        where id = #{id}
+    </delete>
+
+    <select id="findCountByField" resultType="java.lang.Integer">
+        select count(*)
+        from ${tableName}
+        where ${fieldName} = #{fieldVal}
+    </select>
+
+    <select id="findCountByCondition" resultType="java.lang.Integer">
+        select count(*) from ${tableName} where 1=1
+        <if test="condition!=null and condition!=''">
+            and ${condition}
+        </if>
+    </select>
+
+    <select id="findAll" resultType="Dict" flushCache="true" useCache="false">
+        select a.id, a.name, a.description, a.level, b.name as type, a.parentid as parentId
+        from dict a
+                 left join dict b on a.parentid = b.id
+        where a.isshow = 1
+          and a.level > 1
+        order by a.parentid, a.name
+    </select>
+
+    <select id="findDictNameByParent" parameterType="java.lang.String" resultType="java.lang.String">
+        select name
+        from dict
+        where parentid = #{parentId}
+        order by name
+    </select>
+
+    <select id="findIdsByNames" parameterType="java.util.List" resultType="Customer">
+        select a.* from from customer a
+        left join dict b on a.simplename=b.id
+        where b.name in
+        <foreach collection="names" item="item" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

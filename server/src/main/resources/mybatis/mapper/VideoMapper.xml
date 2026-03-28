@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.VideoMapper">
+
+    <sql id="sqlCondition">
+        <if test="field!=null and field!='' and value!=null and value!=''">
+            and ${field} like concat('%',#{value},'%')
+        </if>
+        <if test="form.productGroup!=null and form.productGroup!='' and (form.productPerson==null or form.productPerson=='')">
+            and a.productperson in (select id from userinfo where department=#{form.productGroup})
+        </if>
+        <if test="form.productGroup!=null and form.productGroup!='' and form.productPerson!=null and form.productPerson!=''">
+            and a.productperson=#{form.productPerson}
+        </if>
+        <if test="form.applyStart!=null and form.applyStart!='' and form.applyEnd!=null and form.applyEnd!=''">
+            and a.applytime between #{form.applyStart} and #{form.applyEnd}
+        </if>
+        <if test="form.publishStart!=null and form.publishStart!='' and form.publishEnd!=null and form.publishEnd!=''">
+            and a.publishtime between #{form.publishStart} and #{form.publishEnd}
+        </if>
+        <if test="form.customerId!=null and form.customerId!=''">
+            and a.customerid=#{form.customerId}
+        </if>
+        <if test="form.status!=null and form.status!=''">
+            and a.status=${form.status}
+        </if>
+        <if test="form.actComment!=null and form.actComment!=''">
+            and a.actcomment=#{form.actComment}
+        </if>
+        <if test="departId!=null and departId!=''">
+            and ( g.id=#{departId})
+        </if>
+        <if test="classify!=null and classify!='' and classify=='userinfo_classify_1' and userId!=null and userId!=''">
+            and a.applyperson=#{userId}
+        </if>
+    </sql>
+
+    <select id="selectNextId" resultType="java.lang.Integer">
+        select max(id) + 1
+        from video
+    </select>
+
+
+    <select id="selectVideoNums" resultType="java.lang.String">
+        select SUBSTR(videoNum, 6)
+        from video
+        where videonum like #{prefixStr}
+        ORDER BY id desc;
+    </select>
+
+    <select id="findListByCondition" resultType="VideoModel">
+        select a.id,a.videonum as videoNum, a.applyperson as applyPerson,a.channelid as channelId,
+        a.applytime as applyTime,a.publishtime as publishTime,a.customerid as customerId,
+        b.code as customerCode,
+        o.name as simpleName,c.media as mediaName,c.line as lineName,
+        a.status,d.name as applyPersonName,e.name as applyGroup,
+        a.productperson as productPerson,f.name as productPersonName,
+        g.name as productGroup,a.actcomment as actComment,a.photoperson as photoPerson,
+        h.name as photoPersonName,a.directorperson as directorPerson,
+        i.name as directorPersonName ,a.videotype as videoType,j.name as videoTypeName,
+        k.name as commentName,a.createtime as createTime,
+        case when a.status = 0 then '未完成' when a.status = 1 then '已完成' end statusName
+        from video a
+        left join customer b on a.customerid=b.id
+        left join dict o on b.simplename=o.id
+        left join channel c on a.channelid=c.id
+        left join userinfo d on a.applyperson=d.id
+        left join department e on d.department=e.id
+        left join userinfo f on a.productperson=f.id
+        left join department g on f.department=g.id
+        left join userinfo h on a.photoperson=h.id
+        left join department l on h.department=l.id
+        left join userinfo i on a.directorperson=i.id
+        left join department m on i.department=m.id
+        left join dict j on a.videotype=j.id
+        left join dict k on a.actcomment=k.id
+        where 1=1
+        <include refid="sqlCondition"></include>
+        order by a.createtime desc,a.videonum desc
+        limit ${pageSize} offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findExportData" resultType="VideoExport">
+        select
+        a.videonum as videoNum,
+        d.name as applyPersonName,
+        e.name as applyGroup,
+        a.applytime as applyTime,
+        a.publishtime as publishTime,
+        b.code as customerCode,
+        o.name as simpleName,
+        c.media as mediaName,
+        c.line as lineName,
+        g.name as productGroup,
+        k.name as videoType,
+        f.name as productPersonName,
+        i.name as directorPersonName,
+        h.name as photoPersonName,
+        j.name as commentName,
+        case when a.status = 0 then '未完成' when a.status = 1 then '已完成' end status
+        from video a
+        left join customer b on a.customerid=b.id
+        left join dict o on b.simplename=o.id
+        left join channel c on a.channelid=c.id
+        left join userinfo d on a.applyperson=d.id
+        left join department e on d.department=e.id
+        left join userinfo f on a.productperson=f.id
+        left join department g on f.department=g.id
+        left join userinfo h on a.photoperson=h.id
+        left join department l on h.department=l.id
+        left join userinfo i on a.directorperson=i.id
+        left join department m on i.department=m.id
+        left join dict j on a.actcomment=j.id
+        left join dict k on a.videotype=k.id
+        where 1 = 1
+        <include refid="sqlCondition"></include>
+        order by a.createtime desc,a.videonum desc
+        limit 10000 offset (${pageIndex}-1)*10000
+    </select>
+
+    <select id="findCountByCondition" resultType="java.lang.Integer">
+        select count(*) from video a
+        left join customer b on a.customerid=b.id
+        left join userinfo d on a.applyperson=d.id
+        left join dict o on b.simplename=o.id
+        left join department e on d.department=e.id
+        left join userinfo f on a.productperson=f.id
+        left join department g on f.department=g.id
+        left join userinfo h on a.photoperson=h.id
+        left join department l on h.department=l.id
+        left join userinfo i on a.directorperson=i.id
+        left join department m on i.department=m.id
+        left join dict j on a.videotype=j.id
+        left join dict k on a.actcomment=k.id
+        where 1=1
+        <include refid="sqlCondition"></include>
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.ArrayList">
+        insert into video (id,videonum,productperson,status)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (${item.id},#{item.videoNum},#{item.productPerson},${item.status} )
+        </foreach>
+    </insert>
+
+    <update id="batchUpdate">
+        update video
+        set applyperson=#{param.applyPerson},
+        applytime=#{param.applyTime},
+        publishtime=#{param.publishTime},
+        customerID=#{param.customerId},
+        videourl=#{param.videoUrl},
+        status=${param.status},
+        photoperson=#{param.photoPerson},
+        directorperson=#{param.directorPerson},
+        videotype=#{param.videoType},
+        actcomment=#{param.actComment},
+        channelid=#{param.channelId},
+        medianame=#{param.mediaName}
+        where id in
+        <foreach collection="list" item="item" separator="," close=")" open="(">
+            ${item}
+        </foreach>
+    </update>
+
+    <insert id="batchImport" parameterType="java.util.ArrayList">
+        insert into video (id,videonum,productperson,status,applyperson,
+        applytime,publishtime,customerID,channelid,photoperson,directorperson,videotype,medianame)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (${item.id},#{item.videoNum},#{item.productPerson},${item.status},#{item.applyPerson},
+            #{item.applyTime},#{item.publishTime},#{item.customerId},#{item.channelId},
+            #{item.photoPerson},#{item.directorPerson},#{item.videoType},#{item.mediaName})
+        </foreach>
+    </insert>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        delete
+        from video
+        where id = ${id}
+    </delete>
+
+    <select id="findCountByChannel" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*)
+        from video
+        where channelid = #{id}
+    </select>
+
+    <select id="findCountByCustomerId" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*)
+        from video
+        where customerid = #{id}
+    </select>
+
+    <select id="execReportSql" parameterType="java.lang.String" resultType="SqlResModel">
+        ${sql}
+    </select>
+
+    <select id="findVideoResultBySql" parameterType="java.lang.String" resultType="VideoResult">
+        ${sql}
+    </select>
+</mapper>

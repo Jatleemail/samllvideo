@@ -1,0 +1,185 @@
+{
+  "users": {
+    "B": [
+      {
+        "login": "admin13",
+        "name": "admin",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "admin14",
+        "name": "admin",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "admin15",
+        "name": "admin",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "admin16",
+        "name": "admin",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "admin17",
+        "name": "admin",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "A": [
+      {
+        "login": "admin1",
+        "name": "内置管理员",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "admin2",
+        "name": "admin2",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "admin3",
+        "name": "admin3",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "C": [
+      {
+        "login": "cc1",
+        "name": "cc1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "cc2",
+        "name": "cc2",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "cc3",
+        "name": "cc3",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "E": [
+      {
+        "login": "ee1",
+        "name": "ee1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "ee2",
+        "name": "ee2",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "G": [
+      {
+        "login": "gg1",
+        "name": "gg1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "gg2",
+        "name": "gg2",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "H": [
+      {
+        "login": "hh1",
+        "name": "hh1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "hh2",
+        "name": "hh2",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "K": [
+      {
+        "login": "kk1",
+        "name": "kk1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "kk2",
+        "name": "kk2",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "R": [
+      {
+        "login": "rr1",
+        "name": "rr1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "S": [
+      {
+        "login": "ss1",
+        "name": "ss1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ],
+    "z": [
+      {
+        "login": "zz1",
+        "name": "zz1",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      },
+      {
+        "login": "zz2",
+        "name": "zz2",
+        "phone": "137111111",
+        "email": "xxx@msn.com",
+        "roles": "admin"
+      }
+    ]
+  }
+}

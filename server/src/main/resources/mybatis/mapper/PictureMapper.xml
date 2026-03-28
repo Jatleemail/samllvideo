@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.PictureMapper">
+
+    <select id="selectNextId" resultType="java.lang.Integer">
+        select max(id)+1 from picture
+    </select>
+
+    <select id="selectPicNums" resultType="java.lang.String">
+        select SUBSTR(picnum, 6)
+        from picture
+        where picnum like #{prefixStr} ORDER BY id desc;
+    </select>
+
+    <sql id="sqlCondition">
+        <choose>
+            <when test="field!=null and field!='' and value!=null and value!='' and field == 'a.status'">
+                and ${value}
+            </when>
+            <otherwise>
+                <if test="field!=null and field!='' and value!=null and value!=''">
+                    and ${field} like concat('%',#{value},'%')
+                </if>
+            </otherwise>
+        </choose>
+        <if test="form.productGroup!=null and form.productGroup!='' and (form.productPerson==null or form.productPerson=='')">
+            and a.productperson in (select id from userinfo where department=#{form.productGroup})
+        </if>
+        <if test="form.productGroup!=null and form.productGroup!='' and form.productPerson!=null and form.productPerson!=''">
+            and a.productperson=#{form.productPerson}
+        </if>
+        <if test="form.applyStart!=null and form.applyStart!='' and form.applyEnd!=null and form.applyEnd!=''">
+            and a.applytime between #{form.applyStart} and #{form.applyEnd}
+        </if>
+        <if test="form.publishStart!=null and form.publishStart!='' and form.publishEnd!=null and form.publishEnd!=''">
+            and a.publishtime between #{form.publishStart} and #{form.publishEnd}
+        </if>
+        <if test="form.customerId!=null and form.customerId!=''">
+            and a.customerid=#{form.customerId}
+        </if>
+        <if test="form.status!=null and form.status!=''">
+            and a.status=${form.status}
+        </if>
+        <if test="departId!=null and departId!='' ">
+            and g.id=#{departId}
+        </if>
+        <if test="classify!=null and classify!='' and classify=='userinfo_classify_1' and userId!=null and userId!=''">
+            and a.applyperson=#{userId}
+        </if>
+    </sql>
+
+    <select id="findListByCondition" resultType="PictureModel">
+        select a.id,a.picname as picName,a.picnum as picNum, a.applyperson as applyPerson,
+        a.applytime as applyTime,a.publishtime as publishTime,a.customerid as customerId,
+        h.name as simpleName,a.channelid as channelId,c.media as mediaName,c.line as lineName,b.code as customerCode,
+        a.status,d.name as applyPersonName,e.name as applyGroup,
+        a.productperson as productPerson,f.name as productPersonName,
+        g.name as productGroup,a.picurl as picUrl,a.createtime as createTime,a.pictype as picType,case when a.status = 0 then '未完成' when
+        a.status = 1 then '已完成' end statusName
+        from picture a
+        left join customer b on a.customerid=b.id
+        left join dict h on b.simplename=h.id
+        left join channel c on a.channelid=c.id
+        left join userinfo d on a.applyperson=d.id
+        left join department e on d.department=e.id
+        left join userinfo f on a.productperson=f.id
+        left join department g on f.department=g.id
+        where 1=1
+        <include refid="sqlCondition"></include>
+        order by a.id desc, a.picnum desc
+        limit ${pageSize} offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findExportData" resultType="PictureExport">
+        select a.picnum as picNum,
+        a.applytime as applyTime,
+        a.publishtime as publishTime,
+        b.code as customerCode,
+        h.name as simpleName,
+        c.media as mediaName,
+        c.line as lineName,
+        case when a.status = 0 then '未完成' when a.status = 1 then '已完成' end status,
+        d.name as applyPersonName,
+        e.name as applyGroup,
+        f.name as productPersonName,
+        g.name as productGroup
+        from picture a
+        left join customer b on a.customerid=b.id
+        left join dict h on b.simplename=h.id
+        left join channel c on a.channelid=c.id
+        left join userinfo d on a.applyperson=d.id
+        left join department e on d.department=e.id
+        left join userinfo f on a.productperson=f.id
+        left join department g on f.department=g.id
+        where 1=1
+        <include refid="sqlCondition"></include>
+        order by a.id desc, a.picnum desc
+        limit 10000 offset (${pageIndex}-1)*10000
+    </select>
+
+    <select id="findCountByCondition" resultType="java.lang.Integer">
+        select count(*) from picture a
+        left join customer b on a.customerid=b.id
+        left join dict h on b.simplename=h.id
+        left join channel c on a.channelid=c.id
+        left join userinfo d on a.applyperson=d.id
+        left join department e on d.department=e.id
+        left join userinfo f on a.productperson=f.id
+        left join department g on f.department=g.id
+        where 1=1
+        <include refid="sqlCondition"></include>
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.ArrayList">
+        insert into picture (id,picnum,productperson,status)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (${item.id},#{item.picNum},#{item.productPerson},${item.status} )
+        </foreach>
+    </insert>
+
+    <update id="batchUpdate">
+        update picture
+        set applyperson=#{param.applyPerson},
+        applytime=#{param.applyTime},
+        publishtime=#{param.publishTime},
+        customerID=#{param.customerId},
+        picurl=#{param.picUrl},
+        channelid=#{param.channelId},
+        medianame=#{param.mediaName},
+        pictype=#{param.picType},
+        status=${param.status}
+        where id in
+        <foreach collection="list" item="item" separator="," close=")" open="(">
+            ${item}
+        </foreach>
+    </update>
+
+    <insert id="batchImport" parameterType="java.util.ArrayList">
+        insert into picture (id,picnum,productperson,status,applyperson, applytime,publishtime,customerID,channelid,medianame)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (${item.id},#{item.picNum},#{item.productPerson},${item.status},#{item.applyPerson},
+            #{item.applyTime},#{item.publishTime},#{item.customerId},#{item.channelId},#{item.mediaName})
+        </foreach>
+    </insert>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        delete from picture where id=${id}
+    </delete>
+
+    <select id="findCountByChannel" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*) from picture where channelid=#{id}
+    </select>
+
+    <select id="findCountByCustomerId" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*) from picture where customerid=#{id}
+    </select>
+
+</mapper>

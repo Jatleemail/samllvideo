@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>BTSM4.0</title>
+    <link rel="stylesheet" href="../font-awesome/css/font-awesome.min.css"/>
+    <link href="../css/page.css" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@riophae/vue-treeselect@^0.4.0/dist/vue-treeselect.min.css">
+    <link href="../css/index.css" rel="stylesheet">
+    <link href="../css/app.css" rel="stylesheet">
+    <!-- 引入样式 -->
+</head>
+<body>
+<div id="app" class="qx_main">
+    <!--必须外面包一层div，并渲染这个div里的内容才会显示。-->
+    <el-container class="qx_btvd_container">
+        <el-header>
+            <div class="qx_header_top">
+                <div class="qx_running_txt">
+                    <div class="qx_empower none">演示系统-服务号-服务等级 试用期服务-截止日期2020年12月29日</div>
+                    <!--当服务快到期时，去掉none类名显示授权-->
+                    <marquee class="qx_marquee" behavior=scroll direction=left align=middle>当前有新的公告文字跑马灯!</marquee>
+                    <!--平时显示跑马灯，隐藏跑马灯添加none-->
+                </div>
+                <div class="qx_logo">
+                    <img src="../images/logo.png">
+                    <div class="fl">
+                        <h3>北塔服务管理软件</h3>
+                        <p>Betasoft Service Management</p>
+                    </div>
+                </div>
+                <div class="qx_right">
+                    <ul class="qx_topnav clearfix">
+                        <li>
+                            <el-tooltip effect="dark" content="访问历史" placement="bottom">
+                                <el-dropdown trigger="click">
+											<span class="el-dropdown-link">
+												<el-button size="small" slot="reference"><i
+                                                        class="fa fa-history"></i></el-button>
+											</span>
+                                    <el-dropdown-menu slot="dropdown" class="qx_dropdown">
+                                        <el-dropdown-item icon="el-icon-paperclip">概览</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">我的工作</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">服务请求管理</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">客户管理</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">新增服务请求</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">跟踪服务请求</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">用户管理</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">分类管理</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">流程管理</el-dropdown-item>
+                                        <el-dropdown-item icon="el-icon-paperclip">数据字典</el-dropdown-item>
+                                    </el-dropdown-menu>
+                                </el-dropdown>
+                            </el-tooltip>
+                        </li>
+                        <li>
+                            <el-tooltip effect="dark" content="通知" placement="bottom">
+                                <el-badge :value="4">
+                                    <el-popover placement="top" width="350" v-model="visibleTz">
+                                        <div class="qx_popovertz">
+                                            <!--没有通知时加上noTz类名-->
+                                            <ul class="qx_popovertz_list">
+                                                <li>
+                                                    <div class="qx_popovertz_a clearfix">
+                                                        <p><i class="fa fa-bell t_red"></i>通知类别</p>
+                                                        <span>2020-02-10 10:10:00</span>
+                                                    </div>
+                                                    <div class="qx_popovertz_b clearfix">
+                                                        <div class="qx_popovertz_txt">
+                                                            通知内容通知内容，通知内容通知内容，通知内容通知内容，通知内容通知内容。
+                                                        </div>
+                                                        <el-tooltip effect="dark" content="标记为已读" placement="bottom">
+                                                            <el-button icon="el-icon-check"
+                                                                       class="qx_read_btn"></el-button>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="qx_popovertz_a clearfix">
+                                                        <p><i class="fa fa-bell t_red"></i>通知类别</p>
+                                                        <span>2020-02-10 10:10:00</span>
+                                                    </div>
+                                                    <div class="qx_popovertz_b clearfix">
+                                                        <div class="qx_popovertz_txt">
+                                                            通知内容通知内容，通知内容通知内容，通知内容通知内容，通知内容通知内容。
+                                                        </div>
+                                                        <el-tooltip effect="dark" content="标记为已读" placement="bottom">
+                                                            <el-button icon="el-icon-check"
+                                                                       class="qx_read_btn"></el-button>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="qx_popovertz_a clearfix">
+                                                        <p><i class="fa fa-bell orange"></i>通知类别</p>
+                                                        <span>2020-02-10 10:10:00</span>
+                                                    </div>
+                                                    <div class="qx_popovertz_b clearfix">
+                                                        <div class="qx_popovertz_txt">
+                                                            通知内容通知内容，通知内容通知内容，通知内容通知内容，通知内容通知内容。
+                                                        </div>
+                                                        <el-tooltip effect="dark" content="标记为已读" placement="bottom">
+                                                            <el-button icon="el-icon-check"
+                                                                       class="qx_read_btn"></el-button>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="qx_popovertz_a clearfix">
+                                                        <p><i class="fa fa-bell blue"></i>通知类别</p>
+                                                        <span>2020-02-10 10:10:00</span>
+                                                    </div>
+                                                    <div class="qx_popovertz_b clearfix">
+                                                        <div class="qx_popovertz_txt">
+                                                            通知内容通知内容，通知内容通知内容，通知内容通知内容，通知内容通知内容。
+                                                        </div>
+                                                        <el-tooltip effect="dark" content="标记为已读" placement="bottom">
+                                                            <el-button icon="el-icon-check"
+                                                                       class="qx_read_btn"></el-button>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div style="text-align: center; margin:10px 0 0 0">
+                                            <el-button type="success" size="mini" icon="el-icon-circle-check"
+                                                       @click="visibleTz = false">标记为已读
+                                            </el-button>
+                                            <el-button type="primary" size="mini" icon="el-icon-search"
+                                                       @click="visibleTz = false">查看全部
+                                            </el-button>
+                                        </div>
+                                        <el-button size="small" slot="reference"><i class="fa fa-bell"></i></el-button>
+                                    </el-popover>
+                                </el-badge>
+                            </el-tooltip>
+                        </li>
+                        <li>
+                            <el-tooltip effect="dark" content="公告" placement="bottom">
+                                <el-badge :value="12">
+                                    <el-popover placement="top" width="350" v-model="visibleGg">
+                                        <div class="qx_popovertz">
+                                            <!--没有公告时加上noGg类名-->
+                                            <ul class="qx_popovertz_list">
+                                                <li>
+                                                    <div class="qx_popovertz_a clearfix">
+                                                        <p><i class="fa fa-envelope t_red"></i>公告类别</p>
+                                                        <span>2020-02-10 10:10:00</span>
+                                                    </div>
+                                                    <div class="qx_popovertz_b clearfix">
+                                                        <div class="qx_popovertz_txt">公告内容公告内容公告内容，公告内容公告内容。</div>
+                                                        <el-tooltip effect="dark" content="标记为已读" placement="bottom">
+                                                            <el-button icon="el-icon-check"
+                                                                       class="qx_read_btn"></el-button>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="qx_popovertz_a clearfix">
+                                                        <p><i class="fa fa-envelope orange"></i>公告类别</p>
+                                                        <span>2020-02-10 10:10:00</span>
+                                                    </div>
+                                                    <div class="qx_popovertz_b clearfix">
+                                                        <div class="qx_popovertz_txt">
+                                                            公告内容公告内容公告内容公告内容，公告内容公告内容公告内容公告内容。
+                                                        </div>
+                                                        <el-tooltip effect="dark" content="标记为已读" placement="bottom">
+                                                            <el-button icon="el-icon-check"
+                                                                       class="qx_read_btn"></el-button>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="qx_popovertz_a clearfix">
+                                                        <p><i class="fa fa-envelope blue"></i>公告类别</p>
+                                                        <span>2020-02-10 10:10:00</span>
+                                                    </div>
+                                                    <div class="qx_popovertz_b clearfix">
+                                                        <div class="qx_popovertz_txt">公告内容公告内容，公告内容公告内容公告内容。</div>
+                                                        <el-tooltip effect="dark" content="标记为已读" placement="bottom">
+                                                            <el-button icon="el-icon-check"
+                                                                       class="qx_read_btn"></el-button>
+                                                        </el-tooltip>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div style="text-align: center; margin:10px 0 0 0">
+                                            <el-button type="success" size="mini" icon="el-icon-circle-check"
+                                                       @click="visibleGg = false">标记为已读
+                                            </el-button>
+                                            <el-button type="primary" size="mini" icon="el-icon-search"
+                                                       @click="visibleGg = false">查看全部
+                                            </el-button>
+                                        </div>
+                                        <el-button size="small" slot="reference"><i class="fa fa-envelope"></i>
+                                        </el-button>
+                                    </el-popover>
+                                </el-badge>
+                            </el-tooltip>
+                        </li>
+                        <li>
+                            <el-tooltip effect="dark" content="帮助" placement="bottom">
+                                <el-button size="small"><i class="fa fa-thumbs-up"></i></el-button>
+                            </el-tooltip>
+                        </li>
+                        <li>
+                            <el-dropdown trigger="click" class="cpoin">
+                                <el-tooltip effect="dark" content="用户信息" placement="bottom">
+											<span class="el-dropdown-link">
+												<i class="fa fa-user"></i> admin
+											</span>
+                                </el-tooltip>
+                                <el-dropdown-menu slot="dropdown" class="qx_dropdown">
+                                    <el-dropdown-item icon="el-icon-key">
+                                        <el-button class="qx_topbtn" @click="dialogVisible = true">修改密码</el-button>
+                                    </el-dropdown-item>
+                                    <el-dropdown-item icon="el-icon-right">
+                                        <el-button class="qx_topbtn" @click="">注销</el-button>
+                                    </el-dropdown-item>
+                                </el-dropdown-menu>
+                            </el-dropdown>
+                        </li>
+                    </ul>
+                    <el-dialog title="修改密码" :visible.sync="dialogVisible" :close-on-click-modal="false" width="30%"
+                               center>
+                        <el-form :model="changepasswordForm" :rules="rules" ref="changepasswordForm" label-width="100px"
+                                 size="small"
+                                 class="plr30">
+                            <el-form-item label="用户名" prop="username">
+                                <el-input v-model="changepasswordForm.username" placeholder="用户名"></el-input>
+                            </el-form-item>
+                            <el-form-item label="原密码" prop="originalPassword">
+                                <el-input v-model="changepasswordForm.originalPassword" placeholder="原密码"></el-input>
+                            </el-form-item>
+                            <el-form-item label="新密码" prop="newlPassword">
+                                <el-input v-model="changepasswordForm.newlPassword" placeholder="新密码"></el-input>
+                            </el-form-item>
+                            <el-form-item label="确认新密码" prop="newlPasswordConfirm">
+                                <el-input v-model="changepasswordForm.newlPasswordConfirm"
+                                          placeholder="确认新密码"></el-input>
+                            </el-form-item>
+                        </el-form>
+                        <span slot="footer" class="dialog-footer">
+									<el-button @click="dialogVisible = false">取 消</el-button>
+									<el-button type="primary" @click="dialogVisible = false">确 定</el-button>
+								</span>
+                    </el-dialog>
+                </div>
+            </div>
+            <div class="qx_header_bottom">
+                <div class="qx_header_bleft">
+                    <!--常用功能区-->
+                    <ul class="qx_topnav clearfix">
+                        <li>
+                            <el-tooltip effect="dark" content="概览" placement="bottom">
+                                <el-button size="small"><i class="fa fa-file"></i></el-button>
+                            </el-tooltip>
+                        </li>
+                        <li>
+                            <el-tooltip effect="dark" content="仪表盘" placement="bottom">
+                                <el-button size="small"><i class="fa fa-tachometer"></i></el-button>
+                            </el-tooltip>
+                        </li>
+                        <li>
+                            <el-tooltip effect="dark" content="我的" placement="bottom">
+                                <el-button size="small"><i class="fa fa-flag"></i></el-button>
+                            </el-tooltip>
+                        </li>
+                    </ul>
+                </div>
+                <div class="qx_header_bmiddle">
+                    <!--快捷入口区-->
+                    <el-tooltip effect="dark" content="新增快捷入口" placement="bottom">
+                        <el-button class="qx_addkj" icon="el-icon-plus"></el-button>
+                    </el-tooltip>
+                    <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect"
+                             background-color="#222c45" text-color="#fff" active-text-color="#409efe">
+                        <el-submenu index="1">
+                            <template slot="title">服务</template>
+                            <el-menu-item index="1-1">请求管理</el-menu-item>
+                            <el-menu-item index="1-2">客户管理</el-menu-item>
+                        </el-submenu>
+                        <el-menu-item index="2">故障</el-menu-item>
+                        <el-menu-item index="3">问题</el-menu-item>
+                        <el-menu-item index="4">变更</el-menu-item>
+                        <el-menu-item index="5">发布</el-menu-item>
+                        <el-submenu index="6">
+                            <template slot="title"><i class="fa fa-ellipsis-h"></i></template>
+                            <el-submenu index="6-1">
+                                <template slot="title">文件</template>
+                                <el-menu-item index="6-1-1">选项1</el-menu-item>
+                                <el-menu-item index="6-1-2">选项2</el-menu-item>
+                                <el-menu-item index="6-1-3">选项3</el-menu-item>
+                            </el-submenu>
+                            <el-submenu index="6-2">
+                                <template slot="title">配置</template>
+                                <el-menu-item index="6-2-1">选项1</el-menu-item>
+                                <el-menu-item index="6-2-2">选项2</el-menu-item>
+                                <el-menu-item index="6-2-3">选项3</el-menu-item>
+                            </el-submenu>
+                            <el-submenu index="6-3">
+                                <template slot="title">计划任务</template>
+                                <el-menu-item index="6-3-1">选项1</el-menu-item>
+                                <el-menu-item index="6-3-2">选项2</el-menu-item>
+                                <el-menu-item index="6-3-3">选项3</el-menu-item>
+                            </el-submenu>
+                        </el-submenu>
+                    </el-menu>
+                </div>
+                <div class="qx_header_bright">
+                    <!--搜索区-->
+                    <el-button class="fr" type="success" icon="el-icon-zoom-in" size="mini">更多查询</el-button>
+                    <el-button class="fr mr10" type="primary" icon="el-icon-search" size="mini">快速查询</el-button>
+                    <el-input class="fr w160 mr10" v-model="inputsearch" size="mini" clearable
+                              placeholder="请输入查询内容"></el-input>
+                    <el-cascader class="fr w150 mr10" size="mini" value="Worder" :options="options"
+                                 :props="{ checkStrictly: true }"
+                                 clearable></el-cascader>
+                </div>
+            </div>
+        </el-header>
+        <el-container class="pr">
+            <el-radio-group v-model="isCollapse" @change="toggleName" class="pabottom">
+                <el-radio-button v-if="display" :label="false">{{open}}</el-radio-button>
+                <el-radio-button v-else :label="true">{{close}}</el-radio-button>
+            </el-radio-group>
+            <div class="qx_bg_color">
+                <!--el-scrollbar-->
+                <el-scrollbar class="qx_overx_hidden">
+                    <!--element ui滚动条-->
+                    <el-menu default-active="1-1" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose"
+                             :collapse="isCollapse"
+                             background-color="#27334f" text-color="#fff" active-text-color="#409efe">
+                        <!--菜单属性、可以添加样式：-->
+                        <el-submenu index="1">
+                            <template slot="title">
+                                <i class="fa fa-home"></i>
+                                <span>首页</span>
+                            </template>
+                            <el-menu-item-group>
+                                <el-menu-item index="1-1"><i class="fa fa-circle-thin qx_icontwo t_orange"></i> 概览
+                                </el-menu-item>
+                                <!--设为首页的菜单图标为橙色，加上t_orange-->
+                                <el-menu-item index="1-2"><i class="fa fa-circle-thin qx_icontwo"></i> 我的工作
+                                </el-menu-item>
+                                <el-menu-item index="1-3"><i class="fa fa-circle-thin qx_icontwo"></i> 更多查询
+                                </el-menu-item>
+                            </el-menu-item-group>
+                        </el-submenu>
+                        <el-submenu index="2">
+                            <template slot="title">
+                                <i class="fa fa-desktop"></i>
+                                <span>服务台</span>
+                            </template>
+                            <el-menu-item-group>
+                                <el-menu-item index="2-1"><i class="fa fa-circle-thin qx_icontwo"></i> 服务请求管理
+                                </el-menu-item>
+                                <el-menu-item index="2-2"><i class="fa fa-circle-thin qx_icontwo"></i> 客户管理
+                                </el-menu-item>
+                                <el-menu-item index="2-3"><i class="fa fa-circle-thin qx_icontwo"></i> 新增服务请求
+                                </el-menu-item>
+                                <el-menu-item index="2-4"><i class="fa fa-circle-thin qx_icontwo"></i> 跟踪服务请求
+                                </el-menu-item>
+                            </el-menu-item-group>
+                        </el-submenu>
+                        <el-menu-item index="3">
+                            <i class="fa fa-sticky-note"></i>
+                            <span slot="title">事件管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="4">
+                            <i class="fa fa-book"></i>
+                            <span slot="title">知识管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="5">
+                            <i class="fa fa-folder-open"></i>
+                            <span slot="title">资产管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="6">
+                            <i class="fa fa-cog"></i>
+                            <span slot="title">配置管理</span>
+                        </el-menu-item>
+                        <el-menu-item index="7">
+                            <i class="fa fa-file-code-o"></i>
+                            <span slot="title">报表管理</span>
+                        </el-menu-item>
+                        <el-submenu index="8">
+                            <template slot="title">
+                                <i class="fa fa-pencil-square"></i>
+                                <span slot="title">基础设置</span>
+                            </template>
+                            <el-menu-item-group>
+                                <el-menu-item index="8-1"><i class="fa fa-circle-thin qx_icontwo"></i> 用户管理
+                                </el-menu-item>
+                                <el-menu-item index="8-2"><i class="fa fa-circle-thin qx_icontwo"></i> 分类管理
+                                </el-menu-item>
+                                <el-menu-item index="8-3"><i class="fa fa-circle-thin qx_icontwo"></i> 流程管理
+                                </el-menu-item>
+                                <el-menu-item index="8-4"><i class="fa fa-circle-thin qx_icontwo"></i> 表单管理
+                                </el-menu-item>
+                                <el-menu-item index="8-5"><i class="fa fa-circle-thin qx_icontwo"></i> 通知管理
+                                </el-menu-item>
+                                <el-menu-item index="8-6"><i class="fa fa-circle-thin qx_icontwo"></i> 数据字典
+                                </el-menu-item>
+                            </el-menu-item-group>
+                        </el-submenu>
+                        <el-menu-item index="10">
+                            <i class="fa fa-cube"></i>
+                            <span slot="title">产品管理</span>
+                        </el-menu-item>
+                    </el-menu>
+                </el-scrollbar>
+            </div>
+            <el-main class="qx_main_outbox">
+                <!--主体区域-->
+                <div class="qx_main_tab">
+                    <iframe src="https://www.vue-treeselect.cn/" width="100%" height="100%" frameborder="0"
+                            scrolling="auto"></iframe>
+                </div>
+            </el-main>
+        </el-container>
+    </el-container>
+</div>
+</body>
+<script src="../js/vue.min.js"></script>
+<script src="../js/vue-router.js"></script>
+<script src="../js/element.min.js"></script>
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@riophae/vue-treeselect@^0.4.0/dist/vue-treeselect.umd.min.js"></script>
+<script>
+    new Vue({
+        el: '#app', //渲染id为app的div
+        data: function () { //数据
+            return {
+                value: null,
+                options: [{
+                    id: 'a',
+                    label: 'a',
+                    children: [{
+                        id: 'aa',
+                        label: 'aa',
+                    }, {
+                        id: 'ab',
+                        label: 'ab',
+                    }],
+                }, {
+                    id: 'b',
+                    label: 'b',
+                }, {
+                    id: 'c',
+                    label: 'c',
+                }],
+                //竖行导航菜单
+                isCollapse: true, //导航菜单初始时是状态
+                visible: false,
+                display: true,
+                open: ">",
+                close: "<",
+                dialogVisible: false, //修改密码弹窗
+                visibleTz: false, //通知
+                visibleGg: false, //公告
+                visibleLs: false, //访问历史
+                inputsearch: '', //模糊查询
+                activeName: 'first', //tab
+                inputsearch01: '', //搜索
+                changepasswordForm: {
+                    username: 'admin0001',
+                    originalPassword: '',
+                    newlPassword: '',
+                    newlPasswordConfirm: ''
+                },
+                activeIndex: '',
+                //表格
+                tableDataA: [{ //table
+                    tableData01: 'test',
+                    tableData02: '编辑框',
+                    tableData03: 'test0001',
+                }, { //table
+                    tableData01: 'test',
+                    tableData02: '编辑框',
+                    tableData03: 'test0001',
+                }, { //table
+                    tableData01: 'test',
+                    tableData02: '编辑框',
+                    tableData03: 'test0001',
+                }, { //table
+                    tableData01: 'test',
+                    tableData02: '编辑框',
+                    tableData03: 'test0001',
+                }, { //table
+                    tableData01: 'test',
+                    tableData02: '编辑框',
+                    tableData03: 'test0001',
+                }],
+                tableDataB: [{ //table查询
+                    tableData01: '',
+                    tableData02: '',
+                    tableData03: '',
+                }, { //table查询
+                    tableData01: 'test',
+                    tableData02: '编辑框',
+                    tableData03: 'test0001',
+                }],
+                formInline: {
+                    searchinput01: '',
+                    searchselect01: '1',
+                    searchinput02: '',
+                    searchselect02: '1',
+                    searchinput03: '',
+                    searchselect03: '1'
+                },
+                currentPage1: 2, //翻页:当前页
+                multipleSelection: [], //多选数组
+                rules: {
+                    username: [{
+                        required: true,
+                        message: '请输入用户名',
+                        trigger: 'blur'
+                    }],
+                    originalPassword: [{
+                        required: true,
+                        message: '请输入原始密码',
+                        trigger: 'blur'
+                    }],
+                    newlPassword: [{
+                        required: true,
+                        message: '请输入新密码',
+                        trigger: 'blur'
+                    }],
+                    newlPasswordConfirm: [{
+                        required: true,
+                        message: '请确认新密码',
+                        trigger: 'blur'
+                    }]
+                },
+                options: [{ //下拉选择
+                    value: 'Worder',
+                    label: '工单',
+                    children: [{
+                        value: 'Worder01',
+                        label: '服务请求',
+                    }, {
+                        value: 'Worder02',
+                        label: '事件工单',
+                    }, {
+                        value: 'Worder03',
+                        label: '资产工单',
+                    }]
+                }, { //下拉选择
+                    value: 'zichan',
+                    label: '资产',
+                }, { //下拉选择
+                    value: 'zhishi',
+                    label: '知识',
+                }]
+            }
+        },
+        methods: { //方法
+            handleOpen(key, keyPath) { //展开指定的 sub-menu
+                console.log(key, keyPath);
+            },
+            handleClose(key, keyPath) { //收起指定的 sub-menu
+                console.log(key, keyPath);
+            },
+            toggleName: function () { //点击切换展开，收缩按钮
+                if (this.display === true) {
+                    this.display = false;
+                } else {
+                    this.display = true;
+                }
+            },
+            handleSelect(key, keyPath) {
+                console.log(key, keyPath);
+            },
+            handleClick(tab, event) {
+                console.log(tab, event);
+            },
+            handleSelectionChange(val) { //多选
+                this.multipleSelection = val;
+            },
+            formatter(row, column) { //排序
+                return row.address;
+            },
+            handleSizeChange(val) { //翻页:每页XX条
+                console.log(`每页 ${val} 条`);
+            },
+            handleCurrentChange(val) { //当前页:
+                console.log(`当前页: ${val}`);
+            }
+
+        }
+    })
+</script>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "maven-dependency-management": {
+      "source": "thebushidocollective/han",
+      "sourceType": "github",
+      "computedHash": "d4b81032230c595840a74e0e3a6694d22bd5b78600cf7af5bb0327b87ec0d4b5"
+    }
+  }
+}

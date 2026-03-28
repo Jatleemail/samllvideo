@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.FileMapper">
+
+    <select id="findFileListByRelateId" parameterType="java.lang.String" resultType="FileData">
+        select * from filedata where relateid=#{relateId}
+    </select>
+
+    <select id="findFileById" parameterType="java.lang.String" resultType="FileData">
+        select * from filedata where id=#{fileId}
+    </select>
+
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        delete from filedata where id=#{fileId}
+    </delete>
+
+    <insert id="addFile" parameterType="FileData">
+        insert into filedata(id,name,path)
+        values (#{id},#{name},#{path})
+    </insert>
+
+    <update id="updateFile" parameterType="java.util.ArrayList">
+        update filedata
+        set relateid=#{relateId}
+        where id in
+        <foreach collection="list" item="item" index="index" separator="," open="(" close=")">
+            #{item.id}
+        </foreach>
+    </update>
+
+    <select id="findByRelateIdAndModule" parameterType="java.lang.String" resultType="FileData">
+        select * from filedata where relateid=#{relateId} and path like concat('upload/',#{module},'%')
+    </select>
+
+    <insert id="batchInsert" parameterType="java.util.ArrayList">
+        insert into filedata(id,name,path,relateid) values
+        <foreach collection="list" item="item" index="index" separator=",">
+            ( #{item.id},#{item.name},#{item.path},#{item.relateId})
+        </foreach>
+
+    </insert>
+
+    <update id="cancelFileRelate" parameterType="java.lang.String">
+        UPDATE filedata set relateid='' where id=#{fileId}
+    </update>
+
+    <delete id="deleteByRelateId" parameterType="java.lang.String">
+        delete from filedata where relateid=#{relateId}
+    </delete>
+
+</mapper>

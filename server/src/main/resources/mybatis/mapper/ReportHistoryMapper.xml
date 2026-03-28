@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.ReportHistoryMapper">
+
+
+    <select id="findList" resultType="ReportModel">
+        select id,name,type,operate,starttime as startTime,endtime as endTime,starttime||'~'||endtime as
+        timerange,createtime as createTime
+        from report_history
+        order by createtime desc
+        limit ${pageSize} offset (${pageIndex-1}*${pageSize})
+    </select>
+
+    <select id="findById" resultType="ReportModel" parameterType="java.lang.Long">
+        select id,name,type,operate,starttime as startTime,endtime as endTime,starttime||'~'||endtime as timerange
+        from report_history
+        where id=${id}
+    </select>
+
+
+    <insert id="insert" parameterType="ReportModel" useGeneratedKeys="true">
+        insert into report_history(name,type,operate,starttime,endtime)
+        values(#{name},#{type},#{operate},#{startTime},#{endTime})
+    </insert>
+
+    <select id="count" resultType="java.lang.Integer">
+        select count(*) from report_history
+    </select>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        delete from report_history where id=${id}
+    </delete>
+
+
+</mapper>

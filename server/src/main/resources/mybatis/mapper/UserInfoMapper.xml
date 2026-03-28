@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.UserInfoMapper">
+
+    <select id="findUserCountByDepart" resultType="java.lang.Integer" parameterType="java.lang.String">
+        select count(*)
+        from userinfo
+        where department = #{departId}
+    </select>
+
+    <select id="findListByCondition" resultType="UserInfo">
+        select a.id, a.username,a.simplename as simpleName, a.name, a.password, a.department,
+        a.status, a.remarks,b.name as departmentName,a.idnumber as idNumber,a.email as email,
+        a.phone,a.classify as classifyIds
+        from userinfo a
+        left join department b on a.department=b.id
+        where 1=1 and a.username!='admin'
+        <if test="departId!=null and departId!='' ">
+            and a.department=#{departId}
+        </if>
+        <if test="condition!=null and condition!='' and condition!='null'">
+            and (a.username like concat('%',#{condition},'%') or a.name like concat('%',#{condition},'%'))
+        </if>
+        order by a.department,a.name
+        limit ${pageSize} offset (${pageIndex-1})*${pageSize}
+    </select>
+
+    <select id="findListByCompany" resultType="UserInfo">
+        select a.id, a.username,a.simplename as simpleName, a.name, a.password,
+        a.department, a.status, a.remarks,b.name as departmentName,
+        a.idnumber as idNumber,a.email as email,a.phone,a.classify as classifyIds
+        from userinfo a
+        left join department b on a.department=b.id
+        where a.department in ( select id from department where company=#{company})
+        and a.username!='admin'
+        <if test="condition!=null and condition!='' and condition!='null'">
+            and (a.username like concat('%',#{condition},'%') or a.name like concat('%',#{condition},'%'))
+        </if>
+        order by a.department,a.name
+        limit ${pageSize} offset (${pageIndex-1})*${pageSize}
+
+    </select>
+
+    <select id="findCountByCompany" resultType="java.lang.Integer">
+        select count(*) from userinfo a
+        where a.department in ( select id from department where company=#{company})
+        and a.username!='admin'
+        <if test="condition!=null and condition!='' and condition!='null'">
+            and (a.username like concat('%',#{condition},'%') or a.name like concat('%',#{condition},'%'))
+        </if>
+    </select>
+
+    <select id="findCountByCondition" resultType="java.lang.Integer">
+        select count(*) from userinfo a
+        where 1=1 and a.username!='admin'
+        <if test="departId!=null and departId!=''">
+            and a.department=#{departId}
+        </if>
+        <if test="condition!=null and condition!='' and condition!='null'">
+            and (a.username like concat('%',#{condition},'%') or a.name like concat('%',#{condition},'%'))
+        </if>
+    </select>
+
+    <insert id="addOneInstance" parameterType="UserInfo">
+        insert into userinfo(id, name, username, simplename, password, email, phone, department, idnumber, status,
+        remarks, classify)
+        values (#{id}, #{name}, #{username}, #{simpleName}, #{password}, #{email}, #{phone}, #{department}, #{idNumber},
+        ${status}, #{remarks}, #{classifyId,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler})
+    </insert>
+
+    <insert id="batchAdd" parameterType="java.util.ArrayList">
+        insert into
+        userinfo(id,name,username,simplename,password,email,phone,department,idnumber,status,remarks,classify)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.id},#{item.name},#{item.username},#{item.simpleName},#{item.password},
+            #{item.email},#{item.phone},#{item.department},#{item.idNumber},
+            ${item.status},#{item.remarks},#{item.classifyId,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler})
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="UserInfo">
+        update userinfo
+        set name=#{name},
+        department=#{department},
+        password=#{password},
+        email=#{email},
+        phone=#{phone},
+        idnumber=#{idNumber},
+        remarks=#{remarks},
+        simplename=#{simpleName},
+        classify=#{classifyId,typeHandler=com.zh.smallvideo.entity.MybatisTypeHandler}
+        where id = #{id}
+    </update>
+
+    <update id="updateStatus" parameterType="java.lang.String">
+        update userinfo
+        set status=${status}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        delete
+        from userinfo
+        where id = #{id}
+    </delete>
+
+    <select id="selectCountByUsername" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM USERINFO
+        where username = #{username}
+    </select>
+
+    <select id="selectCountByName" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM USERINFO
+        where name = #{name}
+    </select>
+
+    <select id="selectCountByEmail" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM USERINFO
+        where email = #{email}
+    </select>
+
+    <update id="updatePassword" parameterType="UserInfo">
+        update userinfo
+        set password=#{password},
+        email=#{email},
+        phone=#{phone}
+        where id = #{id}
+    </update>
+
+    <select id="findAll" resultType="UserInfo">
+        select a.id, a.username, a.name, a.simplename as simpleName, a.department, a.classify as classifyIds
+        from userinfo a
+        order by a.name
+    </select>
+
+    <select id="findAllExport" resultType="UserExport">
+        select * from (select a.username,
+        a.name,
+        a.simplename as simpleName,
+        a.idnumber as idNumber,
+        b.name as departmentName,
+        a.classify as classifyName,
+        a.simplename as simpleName,
+        a.phone,
+        a.email,
+        a.remarks,
+        '启用' as statusName
+        from userinfo a
+        left join department b on a.department = b.id
+        where a.status=1 and a.username!='admin'
+        union all
+        select c.username,
+        c.name,
+        c.simplename as simpleName,
+        c.idnumber as idNumber,
+        d.name as departmentName,
+        c.classify as classifyName,
+        c.simplename as simpleName,
+        c.phone,
+        c.email,
+        c.remarks,
+        '禁用' as statusName
+        from userinfo c
+        left join department d on c.department = d.id
+        where c.status=0) e
+        order by e.name
+    </select>
+
+    <select id="findRelateRoleCount" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*)
+        from userinfo_role
+        where userid = #{userId}
+    </select>
+
+    <select id="findUsersByParentId" resultType="UserInfo" parameterType="java.lang.String">
+        select id, username, name
+        from userinfo
+        where department = #{parentId}
+    </select>
+
+    <select id="findUserById" resultType="UserInfo">
+        select a.id,
+        a.username,
+        a.name,
+        a.department,
+        b.name as departmentName,
+        a.email,
+        a.phone,
+        a.classify as classifyIds,
+        a.password
+        from userinfo a
+        left join department b on a.department = b.id
+        where a.id = #{id}
+    </select>
+
+    <delete id="batchDelete" parameterType="java.util.List">
+        delete from userinfo where id in
+        <foreach collection="list" item="item" index="index" separator="," close=")" open="(">
+            #{item}
+        </foreach>
+    </delete>
+
+    <update id="batchUpdateStatus" parameterType="java.util.List">
+        update userinfo set status=${status}
+        where id in
+        <foreach collection="list" index="index" item="item" separator="," open="(" close=")">
+            #{item.id}
+        </foreach>
+    </update>
+
+    <update id="updateUserLoginInfo" parameterType="java.lang.String">
+        update userinfo
+        set ip=#{ip},
+        token=#{token}
+        where username = #{username}
+    </update>
+
+    <select id="findUserByUsername" parameterType="java.lang.String" resultType="UserInfo">
+        select a.id,
+        a.username,
+        a.name,
+        a.department,
+        b.name as departmentName,
+        b.company,
+        a.simplename as simpleName,
+        a.email,
+        a.phone,
+        a.classify as classifyIds,
+        a.ip,
+        a.token,
+        a.password
+        from userinfo a
+        left join department b on a.department = b.id
+        where a.username = #{username}
+        and a.status = 1
+    </select>
+
+
+    <select id="findRolesByUserId" parameterType="java.lang.String" resultType="java.lang.String">
+        select roleid
+        from userinfo_role
+        where userid = #{userId}
+    </select>
+
+    <select id="findRoleNames" parameterType="java.lang.String" resultType="java.lang.String">
+        select rolename
+        from roleinfo
+        where id in (select roleid from userinfo_role where userid = #{userId})
+    </select>
+
+    <select id="findUserByLogin" parameterType="java.lang.String" resultType="UserInfo">
+        select a.id,
+        a.username,
+        a.name,
+        a.department,
+        b.name as departmentName,
+        b.company,
+        a.simplename as simpleName,
+        a.email,
+        a.phone,
+        a.classify as classifyIds,
+        a.ip,
+        a.token,
+        a.password
+        from userinfo a
+        left join department b on a.department = b.id
+        where (a.username = #{login} or email = #{login})
+        and a.status = 1
+    </select>
+
+    <select id="findUsersByClassify" resultType="UserInfo">
+        SELECT a.id, a.username, a.name
+        FROM userinfo a
+        left join department b on a.department=b.id
+        where a.status=1
+        <foreach collection="list" item="item" separator="or" open="and (" close=")">
+            a.classify =#{item} or position(concat(#{item},',') in a.classify) > 0 or position(concat(',',#{item}) in
+            a.classify) > 0
+        </foreach>
+        <if test="company!=null and company!='' and company!='null'">
+            and b.company=#{company}
+        </if>
+        order by a.name
+    </select>
+
+    <select id="findUsersByDepartAndClassify" parameterType="java.lang.String" resultType="UserInfo">
+        select id, username, name
+        from userinfo
+        where status=1
+        <if test="departId!=null and departId!='' and departId!='null'">
+            and department = #{departId}
+        </if>
+        and
+        (classify=#{classify}
+        or position(concat(#{classify},',') in classify) > 0
+        or position(concat(',',#{classify}) in classify) > 0
+        )
+        order by name
+    </select>
+
+    <select id="findUsersByDepartAndClassifies" parameterType="java.util.ArrayList" resultType="UserInfo">
+        select id, username, name
+        from userinfo
+        where status=1
+        <if test="departId!=null and departId!='' and departId!='null'">
+            and department = #{departId}
+        </if>
+        and
+        <foreach collection="list" item="item" separator="or" open="(" close=")">
+            (classify=#{item}
+            or position(concat(#{item},',') in classify) > 0
+            or position(concat(',',#{item}) in classify) > 0
+            )
+        </foreach>
+        order by name
+    </select>
+
+    <select id="selectAll" resultType="UserInfo">
+        select a.id,a.name ,b.name as departmentName from userinfo a left join department b on a.department=b.id
+    </select>
+</mapper>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.RoleInfoMapper">
+
+    <select id="findListByCondition" resultType="RoleInfo">
+        select a.id,a.rolename as roleName,a.remarks
+        from roleinfo a
+        order by a.rolename
+        limit ${pageSize}
+        offset (${pageIndex}-1)*${pageSize}
+    </select>
+
+    <select id="findTotalCount" resultType="java.lang.Integer">
+        select count(*) from roleinfo
+    </select>
+
+    <insert id="addOneInstance" parameterType="RoleInfo">
+        insert into roleinfo (id,rolename,remarks)
+        values(#{id},#{roleName},#{remarks})
+    </insert>
+
+    <insert id="addRelations" parameterType="java.util.List">
+        insert into userinfo_role(id,roleid,userid)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.id},#{item.roleId},#{item.userId})
+        </foreach>
+    </insert>
+
+    <update id="updateById" parameterType="RoleInfo">
+        update roleinfo set remarks=#{remarks} where id=#{id}
+    </update>
+
+    <select id="findUserCountByRoleId" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*) from userinfo_role where roleid=#{roleId}
+    </select>
+
+    <delete id="deleteById" parameterType="java.lang.String">
+        delete from roleinfo where id=#{id}
+    </delete>
+
+    <delete id="deleteRelationsByRoleId" parameterType="java.lang.String">
+        delete from userinfo_role where roleid=#{roleId}
+    </delete>
+
+    <select id="findCountByRoleName" parameterType="java.lang.String" resultType="java.lang.Integer">
+        select count(*) from roleinfo where rolename=#{roleName}
+    </select>
+
+    <select id="findUsersByRoleId" resultType="java.lang.String" parameterType="java.lang.String">
+        select username from userinfo a
+        inner join userinfo_role b on a.id=b.userid
+        where b.roleid=#{id}
+    </select>
+
+    <select id="findRoleCountByUserId" resultType="java.lang.Integer" parameterType="java.lang.String">
+        SELECT count(*) from userinfo_role where userid=#{userId}
+    </select>
+
+    <delete id="deleteByIds" parameterType="java.util.ArrayList">
+        delete from roleinfo where id in
+        <foreach collection="list" index="index" item="item" close=")" open="(" separator=",">
+            #{item}
+        </foreach>
+    </delete>
+
+    <delete id="deleteRelationByUserId" parameterType="java.lang.String">
+        delete from userinfo_role where userid=#{userId}
+    </delete>
+
+    <insert id="addPermits" parameterType="java.util.ArrayList">
+        insert into role_button(id,menuid,menuname,menudesc,view,viewall,edit,delete,roleid,orderindex)
+        VALUES
+        <foreach collection="list" index="index" item="item" separator=",">
+            (#{item.id},#{item.menuId},#{item.menuName},#{item.menuDesc},${item.view},${item.viewall},${item.edit},${item.delete},#{item.roleId},${item.orderIndex})
+        </foreach>
+    </insert>
+
+    <select id="findPermitsByRoleId" resultType="MenuPermit">
+        select id,menuid as menuId,menuname as menuName,menudesc as menuDesc,view,viewall as viewall,edit,delete,roleid
+        as roleId
+        from role_button
+        where roleid=#{roleId}
+        order by orderIndex
+    </select>
+
+    <update id="updatePermits" parameterType="MenuPermit">
+        update role_button
+        set view=${view},viewall=${viewall},edit=${edit},delete=${delete}
+        where id=#{id}
+    </update>
+
+    <select id="findPermitsByUserId" resultType="MenuPermit">
+        select id,menuid as menuId,menuname as menuName,menudesc as menuDesc,view,viewall as viewall,edit,delete,roleid
+        as roleId
+        from role_button where roleid IN
+        (select roleid from userinfo_role where userid=#{userId})
+        order by roleid,orderIndex
+    </select>
+
+    <select id="findAll" resultType="RoleInfo">
+        select id,rolename as roleName from roleinfo order by rolename
+    </select>
+</mapper>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <link rel="stylesheet" href="../font-awesome/css/font-awesome.min.css"/>
+    <link href="../css/page.css" rel="stylesheet">
+    <link href="../css/index.css" rel="stylesheet">
+    <link href="../css/app.css" rel="stylesheet">
+</head>
+<body>
+<div id="main" class="qx_btvd_container pr" :class="{ qx_shrink: sh1}">
+    <div class="qx_proleft"></div>
+    <div class="qx_proright">
+        <el-tooltip effect="dark" content="设置区" placement="bottom">
+            <el-button size="small" class="qx_shrink_btn01" @click="qiehuan"><i class="fa fa-angle-double-right"
+                                                                                v-show="!tvshow"></i><i
+                    class="fa fa-angle-double-left" v-show="tvshow"></i></el-button>
+        </el-tooltip>
+        <div class="el-card__header">
+            <div class="clearfix"><span class="qx_equipment_title">属性</span></div>
+        </div>
+        <div class="qx_pro_attribute">
+            <!--属性内容-->
+            <el-collapse v-model="informationLc" @change="handleChangeCol">
+                <el-form :model="informationform" :rules="rules" ref="informationform" label-width="100px" size="mini">
+                    <el-collapse-item name="1">
+                        <template slot="title">
+                            <i class="fa fa-file-text-o"></i>&nbsp;基础信息
+                        </template>
+                        <div>
+                            <el-form-item label="名称" prop="form01">
+                                <el-input v-model="informationform.form01" placeholder="请输入名称"></el-input>
+                            </el-form-item>
+                            <el-form-item label="类型" prop="form02">
+                                <el-input v-model="informationform.form02" readonly></el-input>
+                            </el-form-item>
+                            <el-form-item label="审批节点" prop="form03">
+                                <el-radio-group v-model="informationform.form03">
+                                    <el-radio :label="1">是</el-radio>
+                                    <el-radio :label="2">否</el-radio>
+                                </el-radio-group>
+                            </el-form-item>
+                            <el-form-item label="会签节点" prop="form04">
+                                <el-radio-group v-model="informationform.form04">
+                                    <el-radio :label="1">是</el-radio>
+                                    <el-radio :label="2">否</el-radio>
+                                </el-radio-group>
+                            </el-form-item>
+                            <el-form-item label="超时自动处理" prop="form05">
+                                <el-radio-group v-model="informationform.form05">
+                                    <el-radio :label="1">是</el-radio>
+                                    <el-radio :label="2">否</el-radio>
+                                </el-radio-group>
+                            </el-form-item>
+                            <el-form-item label="备注" prop="form06">
+                                <el-input type="textarea" v-model="informationform.form06"></el-input>
+                            </el-form-item>
+                        </div>
+                    </el-collapse-item>
+                    <el-collapse-item name="2">
+                        <template slot="title">
+                            <i class="fa fa-address-card-o"></i>&nbsp;处理人配置
+                        </template>
+                        <div>
+                            <el-form-item label="指派方式" prop="form07">
+                                <el-radio-group v-model="informationform.form07">
+                                    <el-radio :label="1">是</el-radio>
+                                    <el-radio :label="2">否</el-radio>
+                                </el-radio-group>
+                            </el-form-item>
+                            <label class="qx_lablepro">指派方式</label>
+                            <el-form-item label="" prop="form08" label-width="30px">
+                                <el-select class="w80" v-model="informationform.form08">
+                                    <el-option label="角色" value="1"></el-option>
+                                    <el-option label="人员" value="2"></el-option>
+                                </el-select>
+                                <treeSelect v-model="informationform.frameworks" :props="props" :options="optionsSJ"
+                                            :value="valueId" @getValue="getValue($event)"></treeSelect>
+                            </el-form-item>
+                        </div>
+                    </el-collapse-item>
+                    <el-collapse-item name="3">
+                        <template slot="title">
+                            <i class="fa fa-universal-access"></i>&nbsp;抄送人配置
+                        </template>
+                        <div>
+
+                        </div>
+                    </el-collapse-item>
+                    <el-collapse-item name="4">
+                        <template slot="title">
+                            <i class="fa fa-circle-o"></i>&nbsp;按钮名称配置
+                        </template>
+                        <div>
+
+                        </div>
+                    </el-collapse-item>
+                    <el-collapse-item name="5">
+                        <template slot="title">
+                            <i class="fa fa-cogs"></i>&nbsp;触发器配置
+                        </template>
+                        <div>
+
+                        </div>
+                    </el-collapse-item>
+                    <el-collapse-item name="6">
+                        <template slot="title">
+                            <i class="fa fa-level-down"></i>&nbsp;退回节点配置
+                        </template>
+                        <div>
+
+                        </div>
+                    </el-collapse-item>
+                    <el-collapse-item name="7">
+                        <template slot="title">
+                            <i class="fa fa-history"></i>&nbsp;超时自动处理配置
+                        </template>
+                        <div>
+
+                        </div>
+                    </el-collapse-item>
+                    <el-collapse-item name="8">
+                        <template slot="title">
+                            <i class="fa fa-pencil-square-o"></i>&nbsp;表单权限配置
+                        </template>
+                        <div>
+
+                        </div>
+                    </el-collapse-item>
+                </el-form>
+            </el-collapse>
+        </div>
+    </div>
+</div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script src="../js/vue.min.js"></script>
+<script src="../js/vue-router.js"></script>
+
+<script src="../js/element.min.js"></script>
+<script src="../js/jquery-3.4.1.min.js"></script>
+<script src="../js/user.js"></script>
+<script src="../js/echarts.js"></script>
+<script src="../js/echarts-liquidfill.min.js"></script>
+<script src="../js/html2canvas.min.js"></script>
+<script src="../js/bootstrap.min.js"></script>
+<script src="../js/require.js"></script>
+<script src="../js/src/plug/treeSelect.js"></script>
+<script>
+    new Vue({
+        el: '#main', //渲染id为main的div
+        data() {
+            return {
+                sh1: false,
+                tvshow: false,
+                informationLc: ['1', '2', '3', '4', '5', '6', '7', '8'], //流程信息折叠面板
+                informationform: { //流程信息表单
+                    form01: '',
+                    form02: '任务',
+                    form03: 2,
+                    form04: 2,
+                    form05: 2,
+                    form06: '',
+                    form07: 2,
+                    form08: '1',
+                    frameworks: '',
+                },
+                rules: {
+                    form01: [{
+                        required: true,
+                        message: '请输入流程名称',
+                        trigger: 'blur',
+                    }],
+
+                },
+                optionsDC: ['支持取回', '支持退回', '支持转交', '支持催办', '支持作废', '支持挂起', '支持一键处理'],
+                optionsSJ: [{
+                    value: 'jilinsheng',
+                    label: '吉林省交通运输信息化',
+                    children: [{
+                        value: 'jitonggongsi',
+                        label: '吉通公司',
+                    }, {
+                        value: 'dongbeigaosu',
+                        label: '东北高速公路股份有限公司',
+                    }, {
+                        value: 'gaoguanju',
+                        label: '高管局',
+                        children: [{
+                            value: 'siping',
+                            label: '四平分局',
+                        }, {
+                            value: 'meihe',
+                            label: '梅河分局',
+                        }, {
+                            value: 'dehui',
+                            label: '德惠分局',
+                        }]
+                    }]
+                }],
+                valueId: "jilinsheng",
+                props: { // 配置项（必选）
+                    value: 'value',
+                    label: 'label',
+                    children: 'children',
+                    // disabled:true
+                },
+
+            }
+        },
+        methods: { //方法
+            qiehuan() { //隐藏树形
+                this.sh1 = !this.sh1;
+                console.log(this.tvshow);
+                if (this.tvshow) {
+                    this.tvshow = false;
+                } else {
+                    this.tvshow = true;
+                }
+            },
+            handleChangeCol(val) { //流程信息折叠面板
+                console.log(val);
+            },
+            //treeSelect
+            getValue(value) {
+                this.valueId = value
+                this.informationform.frameworks = value
+                console.log(this.valueId);
+            }
+
+        }
+
+    })
+</script>
+</html>

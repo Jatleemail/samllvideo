@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zh.smallvideo.mapper.ParamSettingMapper">
+
+
+    <select id="findList" resultType="ParamSetting">
+        select id,edittotalrate as editTotalRate,
+        realtotalrate as realTotalRate,realedit as realEdit,realcamera as realCamera,realdirector as realDirector,
+        artictotalrate as articTotalRate,articedit as articEdit,articdirector as articDirector
+        from paramsetting
+        order by createtime desc
+    </select>
+
+
+    <update id="update" parameterType="ParamSetting">
+        update paramsetting
+        set edittotalrate=${editTotalRate},
+        realtotalrate=${realTotalRate},
+        realedit=${realEdit},
+        realcamera=${realCamera},
+        realdirector=${realDirector},
+        artictotalrate=${articTotalRate},
+        articedit=${articEdit},
+        articdirector=${articDirector}
+        where id=${id}
+    </update>
+
+
+</mapper>
